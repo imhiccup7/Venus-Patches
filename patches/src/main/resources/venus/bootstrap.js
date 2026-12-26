@@ -1230,7 +1230,7 @@
         venusIcons.set(slot, VenusIcon);
         return VenusIcon;
     }
-    const REPO = "https://github.com/VenusIsJaded/Venus-Patches";
+    const REPO = "https://github.com/imhiccup7/Venus-Patches";
     function openLink(url) {
         try { if (RN && RN.Linking && typeof RN.Linking.openURL === "function") RN.Linking.openURL(url).catch(() => {}); } catch (_) {}
     }

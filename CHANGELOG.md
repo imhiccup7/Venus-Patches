@@ -1,4 +1,4 @@
-## [1.22.0](https://github.com/VenusIsJaded/Venus-Patches/compare/v1.21.1...v1.22.0) (2026-12-25)
+## [1.22.0](https://github.com/imhiccup7/Venus-Patches/compare/v1.21.1...v1.22.0) (2026-12-25)
 
 ### ✨ New Features
 
