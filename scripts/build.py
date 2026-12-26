@@ -868,6 +868,26 @@ def build():
     run("java", "-Xmx384m", "-cp", TOOLS / "r8.jar", "com.android.tools.r8.D8",
         "--release", "--min-api", "26", "--lib", TOOLS / "android.jar",
         "--classpath", stubs, "--output", compress_dex, compress_classes)
+    # RNNoise offline noise suppression: Java-only rules again (native .so files ship under resources/venus/rnnoise/).
+    rnnoise_classes = BUILD / "rnnoise-classes.jar"
+    run(compiler, "-no-stdlib", "-no-reflect", "-language-version", "2.1", "-api-version", "2.1", "-Xsuppress-version-warnings",
+        "-jvm-target", "11", "-Xlambdas=class", "-cp", f"{TOOLS / 'android.jar'}:{TOOLS / 'morphe.jar'}:{stubs}",
+        *sorted((ROOT / "extensions/rnnoise/src/main/kotlin").rglob("*.kt")), "-d", rnnoise_classes)
+    with zipfile.ZipFile(rnnoise_classes) as native:
+        for name in native.namelist():
+            if not name.endswith(".class"):
+                continue
+            content = native.read(name)
+            for unsafe in (b"kotlin/text/", b"kotlin/collections/", b"kotlin/Result", b"kotlin/Unit", b"kotlin/io/", b"kotlin/ranges/"):
+                if unsafe in content:
+                    raise SystemExit(f"Unsafe host Kotlin helper in {name}: {unsafe.decode()}; use Java APIs")
+    rnnoise_dex = BUILD / "rnnoise-dex"
+    rnnoise_dex.mkdir(exist_ok=True)
+    for stale in rnnoise_dex.glob("classes*.dex"):
+        stale.unlink()
+    run("java", "-Xmx384m", "-cp", TOOLS / "r8.jar", "com.android.tools.r8.D8",
+        "--release", "--min-api", "26", "--lib", TOOLS / "android.jar",
+        "--classpath", stubs, "--output", rnnoise_dex, rnnoise_classes)
     check_languages()
     classes = BUILD / "classes.jar"
     sources = sorted((ROOT / "patches/src/main/kotlin").rglob("*.kt"))
@@ -894,8 +914,8 @@ def build():
         "Manifest-Version: 1.0", "Name: Venus Patches",
         "Description: Extra features and privacy options for Discord on Android.",
         f"Version: {VERSION}", "Patcher-Version: 1.15.0",
-        "Source: https://github.com/VenusIsJaded/Venus-Patches",
-        "Author: VenusIsJaded", "License: GPL-3.0", "", "",
+        "Source: https://github.com/imhiccup7/Venus-Patches",
+        "Author: imhiccup7 (based on VenusIsJaded)", "License: GPL-3.0", "", "",
     ])
     bundle = libs / ASSET_NAME
     # Normalize ZIP timestamps, order and modes so identical inputs produce identical bundles.
@@ -926,6 +946,7 @@ def build():
         add("extensions/media.mpe", (media_dex / "classes.dex").read_bytes())
         add("extensions/diag.mpe", (diag_dex / "classes.dex").read_bytes())
         add("extensions/compress.mpe", (compress_dex / "classes.dex").read_bytes())
+        add("extensions/rnnoise.mpe", (rnnoise_dex / "classes.dex").read_bytes())
         for path in sorted(dex.glob("classes*.dex")):
             add(path.name, path.read_bytes())
     run("java", "-Xmx256m", "-cp", f"{bundle}:{TOOLS / 'morphe.jar'}:{TOOLS / 'gson.jar'}",
@@ -982,7 +1003,7 @@ def check_metadata(metadata):
     # Morphe Manager parses created_at as a kotlinx LocalDateTime: no UTC offset or "Z".
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,9})?)?", metadata["created_at"]):
         raise SystemExit("patches-bundle.json: created_at must be a LocalDateTime without a UTC offset")
-    if not metadata["download_url"].startswith("https://github.com/VenusIsJaded/Venus-Patches/releases/download/"):
+    if not metadata["download_url"].startswith("https://github.com/imhiccup7/Venus-Patches/releases/download/"):
         raise SystemExit("patches-bundle.json: unexpected download_url")
     # The fallback release notes must split into Morphe's sections, like CHANGELOG.md does.
     if not re.search(r"^### \S", metadata["description"], re.M) or not re.search(r"^\* \*\*Discord", metadata["description"], re.M):
@@ -1001,8 +1022,8 @@ def release_metadata():
     metadata = {
         "created_at": created_at,
         "description": release_summary(),
-        "download_url": f"https://github.com/VenusIsJaded/Venus-Patches/releases/download/{RELEASE_TAG}/{ASSET_NAME}",
-        "page_url": f"https://github.com/VenusIsJaded/Venus-Patches/releases/tag/{RELEASE_TAG}",
+        "download_url": f"https://github.com/imhiccup7/Venus-Patches/releases/download/{RELEASE_TAG}/{ASSET_NAME}",
+        "page_url": f"https://github.com/imhiccup7/Venus-Patches/releases/tag/{RELEASE_TAG}",
         "signature_download_url": "",
         "version": VERSION,
     }

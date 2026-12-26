@@ -2,19 +2,19 @@
 
 Extra features and privacy options for Discord on Android, patched in with **[Morphe](https://morphe.software)**. No tracking, and everything works offline except ReviewDB, Translate messages, Fix link previews and Bring back Tenor GIFs.
 
-[**Add to Morphe**](https://morphe.software/add-source?github=VenusIsJaded/Venus-Patches&name=Venus%20Patches) · [Downloads](https://github.com/VenusIsJaded/Venus-Patches/releases) · [What's new](CHANGELOG.md) · [Report a problem](https://github.com/VenusIsJaded/Venus-Patches/issues)
+[**Add to Morphe**](https://morphe.software/add-source?github=imhiccup7/Venus-Patches&name=Venus%20Patches) · [Downloads](https://github.com/imhiccup7/Venus-Patches/releases) · [What's new](CHANGELOG.md) · [Report a problem](https://github.com/imhiccup7/Venus-Patches/issues)
 
 **Works with:** Discord **351.11 - Stable** (the original APKM).
 
 ## Install
 
 1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager/releases).
-2. Tap **[Add to Morphe](https://morphe.software/add-source?github=VenusIsJaded/Venus-Patches&name=Venus%20Patches)**, or add `https://github.com/VenusIsJaded/Venus-Patches` as a source.
+2. Tap **[Add to Morphe](https://morphe.software/add-source?github=imhiccup7/Venus-Patches&name=Venus%20Patches)**, or add `https://github.com/imhiccup7/Venus-Patches` as a source.
 3. Pick the **original** Discord 351.11 APKM, not an already patched one.
 4. Keep the default selection (everything except **Custom branding**), then patch and install.
 5. Open **Discord Settings → Venus → Features** and turn on what you want. Everything starts off.
 
-You can also import `patches-<version>.mpp` from [Releases](https://github.com/VenusIsJaded/Venus-Patches/releases) under **Sources → + → Local**.
+You can also import `patches-<version>.mpp` from [Releases](https://github.com/imhiccup7/Venus-Patches/releases) under **Sources → + → Local**.
 
 > The patched app is signed with your key, so you may need to uninstall official Discord first (which deletes its local data), unless you use [Custom branding](#custom-branding). Keep the same signing key so updates install over the top.
 
@@ -91,7 +91,9 @@ You can also import `patches-<version>.mpp` from [Releases](https://github.com/V
 | **Quests** | Complete Quests automatically | Finishes video, Play and timed Activity Quests (not achievement Quests) |
 | | Complete badges automatically | **Risky, experimental.** Earns game-time badges in the background |
 | **Advanced** | Unlock Discord experiments | Dev Tools and Experiments in Settings (based on Experiments by maisy) |
-| | Keep Bluetooth audio clear in calls | Keeps headphones in music quality during calls |
+| | Keep Bluetooth audio clear in calls | Keeps headphones in music quality (A2DP / LE Audio) during calls |
+| | RNNoise noise suppression | Offline neural background noise suppression with strength and voice gate controls (Xiph RNNoise v0.1.1) |
+| | Force Krisp fullband noise cancellation | Unlocks Discord's Krisp fullband option (needs official Play Asset Delivery models; patched APKs should use RNNoise) |
 | | Voice channel options | Join volume, audio output, join chimes and a goodbye sound |
 | | Fake deafen | Look deafened while still hearing the call (by maayan080) |
 
@@ -121,4 +123,4 @@ python3 scripts/build.py    # builds and tests patches/build/libs/*.mpp
 
 ## License
 
-[GPL-3.0](LICENSE). Notices are in [NOTICE](NOTICE).
+[GPL-3.0](LICENSE). Notices are in [NOTICE](NOTICE). Based on upstream [VenusIsJaded/Venus-Patches](https://github.com/VenusIsJaded/Venus-Patches).
