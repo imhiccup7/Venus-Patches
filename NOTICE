@@ -39,6 +39,14 @@ Quest Completer is based on the approach of community quest scripts: aamiaa's "C
 Discord Quest" gist, nicola02nb's CompleteDiscordQuest and Equicord's Questify (all GPL-3.0). Its
 code is written for this project against Discord 350.8's own modules.
 
+RNNoise noise suppression bundles Xiph.Org RNNoise v0.1.1 (https://github.com/xiph/rnnoise),
+licensed under the BSD 3-Clause License:
+  Copyright (c) 2017, Mozilla
+  Copyright (c) 2007-2017, Jean-Marc Valin
+  Copyright (c) 2005-2017, Xiph.Org Foundation
+  Copyright (c) 2003-2004, Mark Borgerding
+See extensions/rnnoise/native/rnnoise/COPYING for the full license text.
+
 patches/src/main/kotlin/util/PatchListGenerator.kt is adapted from the Morphe patches
 template (https://github.com/MorpheApp/morphe-patches-template) and keeps its header.
 

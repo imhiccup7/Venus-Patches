@@ -76,7 +76,7 @@ private val runtimeAssets = rawResourcePatch {
             "{picker:$pickerSelected,voice:$voiceSelected,copyBios:$copyBiosSelected," +
                 "favouriteAnything:$favouriteAnythingSelected,freeNitro:$freeNitroSelected," +
                 listOf("noTyping", "quickDelete", "noDelete", "jumpToTop", "hiddenChannels", "pastelize", "platformIndicators", "reviewDB", "readAll", "quests", "badges", "systemFont",
-                    "systemEmoji", "gestures", "validUser", "youBarSettings", "splitMessages", "translate", "userNotif", "accountSwitcher", "appIcons", "nitroThemes", "customThemes", "materialYou", "iconPacks", "messageHighlight", "serverInfo", "serverEdit", "fixEmbeds", "tenorGifs", "hideBlocked", "bulkDelete", "experiments", "cleanChannels", "noHandsfree", "forceKrisp", "voiceOptions", "anonFiles", "staffTag", "removedAlerts", "fullImages", "hideAnything", "alwaysTrust", "noConfirmPin", "clickableMentions", "expandBar", "quietReplies", "silentLeave", "guildLurk", "compressUploads", "timeoutDuration", "dndBanners", "landscapeFull", "voiceDownload", "cloneExpressions", "listenAlong", "silentEdit", "silentDelete", "localEdit", "hypeSquad", "customIdle", "mutualGroupDMs", "fastDeleteChannels", "pauseInvites", "platformSpoof", "backgroundMedia", "viewRaw", "fakeDeafen")
+                    "systemEmoji", "gestures", "validUser", "youBarSettings", "splitMessages", "translate", "userNotif", "accountSwitcher", "appIcons", "nitroThemes", "customThemes", "materialYou", "iconPacks", "messageHighlight", "serverInfo", "serverEdit", "fixEmbeds", "tenorGifs", "hideBlocked", "bulkDelete", "experiments", "cleanChannels", "noHandsfree", "forceKrisp", "rnnoise", "voiceOptions", "anonFiles", "staffTag", "removedAlerts", "fullImages", "hideAnything", "alwaysTrust", "noConfirmPin", "clickableMentions", "expandBar", "quietReplies", "silentLeave", "guildLurk", "compressUploads", "timeoutDuration", "dndBanners", "landscapeFull", "voiceDownload", "cloneExpressions", "listenAlong", "silentEdit", "silentDelete", "localEdit", "hypeSquad", "customIdle", "mutualGroupDMs", "fastDeleteChannels", "pauseInvites", "platformSpoof", "backgroundMedia", "viewRaw", "fakeDeafen")
                     .joinToString(",") { "$it:${it in additionalSelections}" } + "}"
         )
         asset.writeText(selected)
@@ -1365,3 +1365,70 @@ val keepBluetoothAudioClear = bytecodePatch(
 @Suppress("unused")
 val forceKrispFullband = bundledPlugin("forceKrisp", "Force Krisp fullband noise cancellation",
     "Unlocks Discord's highest-quality Krisp fullband voice noise cancellation on Android phones. Restart Discord after changing.")
+
+internal const val RNNOISE = "Lapp/venus/rnnoise/Rnnoise;"
+internal val RNNOISE_ABIS = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+
+internal val rnnoiseNativeLibs = rawResourcePatch {
+    execute {
+        var added = 0
+        for (abi in RNNOISE_ABIS) {
+            if (!get("lib/$abi/libdiscord.so", false).exists()) continue
+            val bytes = object {}.javaClass.getResourceAsStream("/venus/rnnoise/$abi/libvenus_rnnoise.so")
+                ?.use { it.readBytes() }
+                ?: throw PatchException("Missing RNNoise native library for $abi in bundle")
+            val out = get("lib/$abi/libvenus_rnnoise.so", false)
+            out.parentFile.mkdirs()
+            out.writeBytes(bytes)
+            added++
+        }
+        if (added == 0) throw PatchException("Target APK has no supported native ABI directory for RNNoise")
+    }
+}
+
+/** Inserts Rnnoise.process(record, bytesRead) right before WebRtcAudioRecord.nativeDataIsRecorded. */
+internal fun hookWebRtcAudioRecord(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    val first = method.implementation?.instructions?.firstOrNull()
+    val target = (first as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)?.reference?.toString()
+    if (target != "Lorg/webrtc/audio/WebRtcAudioRecord;->nativeDataIsRecorded(JIJ)V") {
+        throw PatchException("WebRtcAudioRecord.i no longer delegates straight to nativeDataIsRecorded")
+    }
+    method.addInstructions(0, "invoke-static {p0, p3}, $RNNOISE->process(Ljava/lang/Object;I)V")
+}
+
+/** Lets the RNNoise extension find Venus's settings file right after Application.onCreate's super call. */
+internal fun readRnnoiseContext(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    val first = method.implementation?.instructions?.firstOrNull()
+    val target = (first as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)?.reference?.toString()
+    if (first?.opcode != com.android.tools.smali.dexlib2.Opcode.INVOKE_SUPER || target != "Landroid/app/Application;->onCreate()V") {
+        throw PatchException("MainApplication.onCreate no longer starts with super.onCreate()")
+    }
+    method.addInstructions(1, "invoke-static {p0}, $RNNOISE->init(Landroid/content/Context;)V")
+}
+
+@Suppress("unused")
+val rnnoiseSuppression = bytecodePatch(
+    name = "RNNoise noise suppression",
+    description = "Suppresses background noise in calls using the open-source RNNoise neural network. Works offline on all Android phones."
+) {
+    compatibleWith(discord)
+    section(PLUGINS)
+    dependsOn(venusSettings, rnnoiseNativeLibs)
+    extendWith("extensions/rnnoise.mpe")
+    execute {
+        additionalSelections += "rnnoise"
+        val bridge = Fingerprint(
+            definingClass = "Lorg/webrtc/audio/WebRtcAudioRecord;",
+            name = "i",
+            returnType = "V",
+            parameters = listOf("Lorg/webrtc/audio/WebRtcAudioRecord;", "J", "I", "J")
+        ).method
+        hookWebRtcAudioRecord(bridge)
+        readRnnoiseContext(Fingerprint(
+            definingClass = "Lcom/discord/MainApplication;",
+            name = "onCreate",
+            returnType = "V",
+            parameters = listOf()
+        ).method)
+    }
+}

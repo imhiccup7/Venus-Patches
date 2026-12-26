@@ -2,6 +2,7 @@
 
 ### ✨ New Features
 
+* **Discord:** Add `RNNoise noise suppression` patch: offline Xiph RNNoise neural noise suppression with strength and voice gate controls
 * **Discord:** Add `Force Krisp fullband noise cancellation` patch: unlocks Discord's highest-quality Krisp fullband voice noise cancellation on Android phones
 
 ### 🔧 Improvements

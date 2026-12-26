@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-25T17:55:39",
-  "description": "### \u2728 New Features\n\n* **Discord:** Add `Force Krisp fullband noise cancellation` patch: unlocks Discord's highest-quality Krisp fullband voice noise cancellation on Android phones\n\n### \ud83d\udd27 Improvements\n\n* **Discord - Keep Bluetooth audio clear in calls:** Support LE Audio devices, guard null routing calls and refresh the setting mid-call\n",
+  "description": "### \u2728 New Features\n\n* **Discord:** Add `RNNoise noise suppression` patch: offline Xiph RNNoise neural noise suppression with strength and voice gate controls\n* **Discord:** Add `Force Krisp fullband noise cancellation` patch: unlocks Discord's highest-quality Krisp fullband voice noise cancellation on Android phones\n\n### \ud83d\udd27 Improvements\n\n* **Discord - Keep Bluetooth audio clear in calls:** Support LE Audio devices, guard null routing calls and refresh the setting mid-call\n",
   "download_url": "https://github.com/VenusIsJaded/Venus-Patches/releases/download/v1.22.0/patches-1.22.0.mpp",
   "page_url": "https://github.com/VenusIsJaded/Venus-Patches/releases/tag/v1.22.0",
   "signature_download_url": "",
