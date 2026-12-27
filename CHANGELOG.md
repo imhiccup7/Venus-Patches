@@ -1,3 +1,19 @@
+## [1.23.0](https://github.com/imhiccup7/Venus-Patches/compare/v1.22.0...v1.23.0) (2026-12-27)
+
+### ✨ New Features
+
+* **Discord:** Add `Keep calls alive & low power` patch: fixes sleeping Wi-Fi and wake lock bugs, prevents 3-minute alone disconnects and pauses video decoding
+* **Discord - Keep Bluetooth audio clear in calls:** Add `Change Audio Input` microphone selector (`Auto`, `Phone`, `Wired / USB`, `Bluetooth`) in voice controls and settings
+
+### 🐛 Bug Fixes
+
+* **Discord - Keep Bluetooth audio clear in calls:** Fixed reporting Phone instead of connected Bluetooth headphones in `Change Audio Output` while keeping high-quality audio
+
+### 🔧 Improvements
+
+* **Discord - RNNoise noise suppression:** Replace Krisp with RNNoise, Standard and None in Discord's Noise Suppression menu and skip silent zero frames
+* **Discord:** Remove `Force Krisp fullband noise cancellation` patch because patched APKs cannot fetch Play Asset Delivery models
+
 ## [1.22.0](https://github.com/imhiccup7/Venus-Patches/compare/v1.21.1...v1.22.0) (2026-12-25)
 
 ### ✨ New Features

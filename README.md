@@ -91,9 +91,9 @@ You can also import `patches-<version>.mpp` from [Releases](https://github.com/i
 | **Quests** | Complete Quests automatically | Finishes video, Play and timed Activity Quests (not achievement Quests) |
 | | Complete badges automatically | **Risky, experimental.** Earns game-time badges in the background |
 | **Advanced** | Unlock Discord experiments | Dev Tools and Experiments in Settings (based on Experiments by maisy) |
-| | Keep Bluetooth audio clear in calls | Keeps headphones in music quality (A2DP / LE Audio) during calls |
-| | RNNoise noise suppression | Offline neural background noise suppression with strength and voice gate controls (Xiph RNNoise v0.1.1) |
-| | Force Krisp fullband noise cancellation | Unlocks Discord's Krisp fullband option (needs official Play Asset Delivery models; patched APKs should use RNNoise) |
+| | Keep Bluetooth audio clear in calls | Keeps headphones in music quality (A2DP / LE Audio) during calls, fixes Bluetooth output status, and adds a microphone input selector (`Auto`, `Phone`, `Wired / USB`, `Bluetooth`) |
+| | RNNoise noise suppression | Offline neural background noise suppression with strength and voice gate controls (Xiph RNNoise v0.1.1); replaces Krisp in Discord's Noise Suppression menu |
+| | Keep calls alive & low power | Fixes Discord's sleeping Wi-Fi/1-hour wake lock bugs, prevents 3-minute alone disconnects, and pauses video decoding while your phone sleeps |
 | | Voice channel options | Join volume, audio output, join chimes and a goodbye sound |
 | | Fake deafen | Look deafened while still hearing the call (by maayan080) |
 
