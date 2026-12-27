@@ -127,6 +127,7 @@ The supported Discord version and bundle hash live in `DiscordPatches.kt` and `H
 | 6459 | `design/components/Card/native/Card.native.tsx` | Card, InternalCard | Card |
 | 6462 | `design/void/Pressables/native/Pressables.tsx` | PressableOpacity | PressableOpacity (translate bar, #82) |
 | 6465 | `design/components/TableRow/native/TableRowIcon.native.tsx` | TableRowIcon | TableRowIcon |
+| 6466 | `design/components/TableRow/native/TableRowArrow.native.tsx` | TableRowArrow | TableRowArrow |
 | 6473 | `design/components/Icon/native/redesign/generated/CheckmarkLargeIcon.tsx` | CheckmarkLargeIcon | CheckmarkLargeIcon |
 | 6478 | `design/components/Navigator/native/NavigatorHeader.native.tsx` | default, HeaderBackImage | NavigatorHeader (Account switcher) |
 | 6482 | `design/components/Icon/native/redesign/generated/ArrowLargeLeftIcon.tsx` | ArrowLargeLeftIcon | ArrowLargeLeftIcon (preview channel header) |
@@ -325,6 +326,7 @@ The supported Discord version and bundle hash live in `DiscordPatches.kt` and `H
 | 11384 | `design/components/Icon/native/redesign/generated/DoorExitIcon.tsx` | DoorExitIcon | DoorExitIcon |
 | 11405 | `design/components/Icon/native/redesign/generated/HandRequestSpeakIcon.tsx` | HandRequestSpeakIcon | HandRequestSpeakIcon (preview Try it button) |
 | 11449 | `design/components/Icon/native/redesign/generated/ImageSparkleIcon.tsx` | ImageSparkleIcon | ImageSparkleIcon (Icon packs) |
+| 11475 | `modules/user_settings/voice/native/UserSettingsVoiceProcessing.tsx` | default, VoiceProcessingOptions | UserSettingsVoiceProcessing (RNNoise noise suppression UI) |
 | 11492 | `design/components/Icon/native/redesign/generated/MicrophoneIcon.tsx` | MicrophoneIcon | MicrophoneIcon (preview message bar) |
 | 11577 | `design/components/ThemeContextProvider/native/RootThemeContextProvider.native.tsx` | RootThemeContextProvider, DisableCustomTheme | RootThemeContextProvider (Custom themes re-keys its memoized context) |
 | 11600 | - | pick, saveDocuments, keepLocalCopy, errorCodes, isErrorWithCode, types | DocumentPicker (Backup and restore, 1.16.0) |
@@ -351,6 +353,7 @@ The supported Discord version and bundle hash live in `DiscordPatches.kt` and `H
 | 12337 | `modules/chat_input/native/ChatInputNativeComponent.tsx` | displayName, default | ChatInputNativeComponent (Tap mentions to open profiles; Expand the message bar) |
 | 12338 | `modules/chat_input/native/useChatInputMaxHeight.tsx` | getChatInputMaxHeightWorklet, getChatInputHeightAnimationTimingWorklet, getChatInputMaxHeight | useChatInputMaxHeight (Expand the message bar: the height cap) |
 | 12666 | `design/components/Icon/native/redesign/generated/PhoneIcon.tsx` | PhoneIcon | PhoneIcon (Voice channel options) |
+| 12666 | `design/components/Icon/native/redesign/generated/PhoneIcon.tsx` | PhoneIcon | PhoneIcon (Keep calls alive & low power) |
 | 12668 | `design/components/Icon/native/redesign/generated/GiftIcon.tsx` | GiftIcon | GiftIcon |
 | 12696 | `design/components/Icon/native/redesign/generated/ArrowAngleRightUpIcon.tsx` | ArrowAngleRightUpIcon | ArrowAngleRightUpIcon (Remove anything: Forward) |
 | 12809 | `modules/messages/native/createChannelStream.tsx` | default | createChannelStream (Hide blocked or ignored messages) |
@@ -385,7 +388,6 @@ The supported Discord version and bundle hash live in `DiscordPatches.kt` and `H
 | 13511 | `modules/notifications/NotificationTextUtils.tsx` | shouldNotify | NotificationTextUtils (Banners in Do Not Disturb) |
 | 13523 | `modules/notifications/native/playInAppMessageSound.tsx` | playInAppMessageSound | playInAppMessageSound (Banners in Do Not Disturb: no sound) |
 | 13531 | `design/components/Icon/native/redesign/generated/WaveformIcon.tsx` | WaveformIcon | WaveformIcon |
-| 13531 | `design/components/Icon/native/redesign/generated/WaveformIcon.tsx` | WaveformIcon | WaveformIcon (Force Krisp fullband noise cancellation) |
 | 13603 | `design/components/Icon/native/redesign/generated/BellZIcon.tsx` | BellZIcon | BellZIcon (Banners in Do Not Disturb) |
 | 13620 | `design/components/Icon/native/redesign/generated/ThemeDarkIcon.tsx` | ThemeDarkIcon | ThemeDarkIcon (Fix link previews, Dark Tumblr posts) |
 | 13745 | `design/components/Icon/native/redesign/generated/PencilSparkleIcon.tsx` | PencilSparkleIcon | PencilSparkleIcon (Local edit) |
@@ -427,7 +429,6 @@ The supported Discord version and bundle hash live in `DiscordPatches.kt` and `H
 | 15048 | `design/components/ContextMenu/native/ContextMenuPopout.native.tsx` | ContextMenuPopout | ContextMenuPopout |
 | 15065 | `design/components/Slider/native/Slider.native.tsx` | Slider | Slider (Listen along) |
 | 15066 | `modules/premium/ProductCatalog.tsx` | ANIMATED_EMOJIS, EMOJIS_EVERYWHERE, STICKERS_EVERYWHERE, CLIENT_THEMES | EmojiPermissions |
-| 15145 | `modules/device/hasPerformanceForKrispFullband.tsx` | default | hasPerformanceForKrispFullband (Force Krisp fullband noise cancellation) |
 | 15185 | `design/void/Status/native/Status.tsx` | default, StatusWithTyping | Status |
 | 15471 | `modules/notifications/native/NotificationTokenManager.tsx` | default | NotificationTokenManager |
 | 15590 | `components_native/AppContainer.tsx` | default | AppContainer (Remove anything: removal mode bar) |
@@ -446,6 +447,7 @@ The supported Discord version and bundle hash live in `DiscordPatches.kt` and `H
 | 16140 | `modules/main_tabs_v2/native/you_bar/YouBarConstants.tsx` | CONNECTION_BANNER_HEIGHT, YOU_BAR_SPRING_CONFIG, YOU_BAR_PADDING | YouBarConstants |
 | 16220 | `modules/client_themes/ClientThemesBackgroundActionCreators.tsx` | updateBackgroundGradientPreset, resetPreviewClientTheme | ClientThemesBackgroundActionCreators (Unlock Nitro themes) |
 | 16225 | `modules/quests/native/QuestDock/QuestDock.tsx` | PENDING, SUCCEEDED, FAILED | QuestDock |
+| 16313 | `modules/user_settings/defs/native/NoiseSuppressionKrispSetting.tsx` | default | NoiseSuppressionKrispSetting (RNNoise noise suppression UI) |
 | 16320 | `design/components/Icon/native/redesign/generated/PaintPaletteIcon.tsx` | PaintPaletteIcon | PaintPaletteIcon |
 | 16326 | `modules/user_settings/appearance/native/SettingsAppearanceThemePickerScreen.tsx` | default | Theme picker (Unlock Nitro themes) |
 | 16372 | `design/components/Icon/native/redesign/generated/CircleMinusIcon.tsx` | CircleMinusIcon | CircleMinusIcon (Hide extra buttons) |
@@ -490,6 +492,7 @@ The supported Discord version and bundle hash live in `DiscordPatches.kt` and `H
 | 18079 | `modules/app_icons/native/AppIconsCoachmark.tsx` | default | AppIconsCoachmark |
 | 18341 | `modules/voice_panel/native/controls/VoicePanelVoiceControlsButtons.tsx` | DeafenSwitch | VoicePanelVoiceControlsButtons (Fake deafen) |
 | 18444 | `modules/app_icons/native/AppIconPremiumManager.tsx` | default | AppIconPremiumManager |
+| 18456 | `modules/voice_calls/CallIdleManager.tsx` | default | CallIdleManager (Keep calls alive & low power) |
 | 18678 | `modules/guild_settings/native/GuildSettingsModalLanding.tsx` | default | GuildSettingsModalLanding (Edit servers locally: imports the real GuildStore) |
 | 18679 | `design/components/Icon/native/redesign/generated/ChannelListIcon.tsx` | ChannelListIcon | ChannelListIcon (Fast delete channels) |
 | 18747 | `design/components/Icon/native/redesign/generated/HomeIcon.tsx` | HomeIcon | HomeIcon (HypeSquad) |

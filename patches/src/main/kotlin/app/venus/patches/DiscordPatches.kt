@@ -76,7 +76,7 @@ private val runtimeAssets = rawResourcePatch {
             "{picker:$pickerSelected,voice:$voiceSelected,copyBios:$copyBiosSelected," +
                 "favouriteAnything:$favouriteAnythingSelected,freeNitro:$freeNitroSelected," +
                 listOf("noTyping", "quickDelete", "noDelete", "jumpToTop", "hiddenChannels", "pastelize", "platformIndicators", "reviewDB", "readAll", "quests", "badges", "systemFont",
-                    "systemEmoji", "gestures", "validUser", "youBarSettings", "splitMessages", "translate", "userNotif", "accountSwitcher", "appIcons", "nitroThemes", "customThemes", "materialYou", "iconPacks", "messageHighlight", "serverInfo", "serverEdit", "fixEmbeds", "tenorGifs", "hideBlocked", "bulkDelete", "experiments", "cleanChannels", "noHandsfree", "forceKrisp", "rnnoise", "voiceOptions", "anonFiles", "staffTag", "removedAlerts", "fullImages", "hideAnything", "alwaysTrust", "noConfirmPin", "clickableMentions", "expandBar", "quietReplies", "silentLeave", "guildLurk", "compressUploads", "timeoutDuration", "dndBanners", "landscapeFull", "voiceDownload", "cloneExpressions", "listenAlong", "silentEdit", "silentDelete", "localEdit", "hypeSquad", "customIdle", "mutualGroupDMs", "fastDeleteChannels", "pauseInvites", "platformSpoof", "backgroundMedia", "viewRaw", "fakeDeafen")
+                    "systemEmoji", "gestures", "validUser", "youBarSettings", "splitMessages", "translate", "userNotif", "accountSwitcher", "appIcons", "nitroThemes", "customThemes", "materialYou", "iconPacks", "messageHighlight", "serverInfo", "serverEdit", "fixEmbeds", "tenorGifs", "hideBlocked", "bulkDelete", "experiments", "cleanChannels", "noHandsfree", "rnnoise", "callSleep", "voiceOptions", "anonFiles", "staffTag", "removedAlerts", "fullImages", "hideAnything", "alwaysTrust", "noConfirmPin", "clickableMentions", "expandBar", "quietReplies", "silentLeave", "guildLurk", "compressUploads", "timeoutDuration", "dndBanners", "landscapeFull", "voiceDownload", "cloneExpressions", "listenAlong", "silentEdit", "silentDelete", "localEdit", "hypeSquad", "customIdle", "mutualGroupDMs", "fastDeleteChannels", "pauseInvites", "platformSpoof", "backgroundMedia", "viewRaw", "fakeDeafen")
                     .joinToString(",") { "$it:${it in additionalSelections}" } + "}"
         )
         asset.writeText(selected)
@@ -1337,10 +1337,108 @@ val voiceChannelOptions = bundledPlugin("voiceOptions", "Voice channel options",
 val listenAlong = bundledPlugin("listenAlong", "Listen along",
     "Play what a friend is listening to on Spotify, from their profile. Needs Spotify Premium.")
 
+/** Replaces AudioManager.getCommunicationDevice() in DiscordAudioManager2.getEffectiveAudioDevice(). */
+internal fun hookEffectiveAudioDevice(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    val code = method.implementation?.instructions?.toList() ?: throw PatchException("getEffectiveAudioDevice has no code")
+    var count = 0
+    for ((i, instruction) in code.withIndex()) {
+        if (instruction.opcode != com.android.tools.smali.dexlib2.Opcode.INVOKE_VIRTUAL) continue
+        val ref = (instruction as com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction).reference
+            as com.android.tools.smali.dexlib2.iface.reference.MethodReference
+        if (ref.definingClass != AUDIO_MANAGER || ref.name != "getCommunicationDevice" || ref.parameterTypes.isNotEmpty()) continue
+        val five = instruction as com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+        if (five.registerC > 15) throw PatchException("getEffectiveAudioDevice: AudioManager uses a high register")
+        method.replaceInstruction(i, "invoke-static {v${five.registerC}}, $HANDSFREE->getCommunicationDevice(${AUDIO_MANAGER})Landroid/media/AudioDeviceInfo;")
+        count++
+    }
+    if (count != 1) throw PatchException("DiscordAudioManager2.getEffectiveAudioDevice: $count getCommunicationDevice calls, expected 1")
+}
+
+/** Emits the effective device right after DiscordAudioManager2.setActiveAudioDevice(AndroidAudioDevice) finishes. */
+internal fun hookSetActiveEmit(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    val code = method.implementation?.instructions?.toList() ?: throw PatchException("setActiveAudioDevice has no code")
+    val last = code.size - 1
+    if (last < 1 || code[last].opcode != com.android.tools.smali.dexlib2.Opcode.RETURN_VOID) {
+        throw PatchException("DiscordAudioManager2.setActiveAudioDevice no longer ends with return-void")
+    }
+    val prev = (code[last - 1] as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)?.reference?.toString()
+    if (prev != "Lcom/discord/audio/DiscordAudioManager2;->setActiveAudioDevice(Landroid/media/AudioDeviceInfo;)V") {
+        throw PatchException("DiscordAudioManager2.setActiveAudioDevice tail changed: $prev")
+    }
+    method.addInstructions(last, "invoke-direct {p0}, Lcom/discord/audio/DiscordAudioManager2;->emitEffectiveDevice()V")
+}
+
+/** Replaces AudioManager.isBluetoothScoOn() in DiscordAudioManager.getActiveAudioDevice() (API < 33). */
+internal fun hookLegacyBluetoothActive(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    val code = method.implementation?.instructions?.toList() ?: throw PatchException("getActiveAudioDevice has no code")
+    var count = 0
+    for ((i, instruction) in code.withIndex()) {
+        if (instruction.opcode != com.android.tools.smali.dexlib2.Opcode.INVOKE_VIRTUAL) continue
+        val ref = (instruction as com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction).reference
+            as com.android.tools.smali.dexlib2.iface.reference.MethodReference
+        if (ref.definingClass != AUDIO_MANAGER || ref.name != "isBluetoothScoOn" || ref.parameterTypes.isNotEmpty()) continue
+        val five = instruction as com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+        if (five.registerC > 15) throw PatchException("getActiveAudioDevice: AudioManager uses a high register")
+        method.replaceInstruction(i, "invoke-static {v${five.registerC}}, $HANDSFREE->isBluetoothScoOn(${AUDIO_MANAGER})Z")
+        count++
+    }
+    if (count != 1) throw PatchException("DiscordAudioManager.getActiveAudioDevice: $count isBluetoothScoOn calls, expected 1")
+}
+
+/** Tracks manual output choices in DiscordAudioManager.setActiveAudioDevice(SimpleDeviceType) (API < 33). */
+internal fun hookLegacySelectDevice(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    if (method.parameterTypes.map { it.toString() } != listOf("Lcom/discord/audio/SimpleDeviceType;") ||
+        method.returnType != "V" || (method.implementation?.registerCount ?: 0) - 2 < 1) {
+        throw PatchException("DiscordAudioManager.setActiveAudioDevice(SimpleDeviceType) ABI changed")
+    }
+    method.addInstructions(0, """
+        invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
+        move-result v0
+        invoke-static {v0}, $HANDSFREE->noteSimpleDevice(I)V
+    """.trimIndent())
+}
+
+/** Remembers WebRtcAudioRecord and applies the user's preferred microphone when recording starts. */
+internal fun hookAudioStartRecording(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    if (method.parameterTypes.isNotEmpty() || method.returnType != "Z") {
+        throw PatchException("WebRtcAudioRecord.startRecording ABI changed")
+    }
+    method.addInstructions(0, "invoke-static {p0}, $HANDSFREE->onStartRecording(Ljava/lang/Object;)V")
+}
+
+/** Clears the live WebRtcAudioRecord reference when recording stops. */
+internal fun hookAudioStopRecording(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    if (method.parameterTypes.isNotEmpty() || method.returnType != "Z") {
+        throw PatchException("WebRtcAudioRecord.stopRecording ABI changed")
+    }
+    method.addInstructions(0, "invoke-static {}, $HANDSFREE->onStopRecording()V")
+}
+
+/** Routes venus-audio-v1:* requests through FileModule.readFile without affecting normal file reads. */
+internal fun audioBridge(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    if (method.parameterTypes.map { it.toString() } != listOf("Ljava/lang/String;", "Ljava/lang/String;", PROMISE) ||
+        method.returnType != "V" || (method.implementation?.registerCount ?: 0) - 4 < 2) {
+        throw PatchException("FileModule.readFile ABI changed")
+    }
+    requireUnpatched(method, "venus-")
+    method.addInstructions(0, """
+        const-string v0, "venus-audio-v1:"
+        invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+        move-result v0
+        if-eqz v0, :venus_read_file
+        invoke-static {p1, p2, p3}, $HANDSFREE->dispatch(Ljava/lang/String;Ljava/lang/String;$PROMISE)Z
+        move-result v1
+        if-eqz v1, :venus_read_file
+        return-void
+        :venus_read_file
+        nop
+    """.trimIndent())
+}
+
 @Suppress("unused")
 val keepBluetoothAudioClear = bytecodePatch(
     name = "Keep Bluetooth audio clear in calls",
-    description = "Headphones stay in music quality in calls. Your phone's mic picks up your voice."
+    description = "Headphones stay in music quality in calls. Fixes Bluetooth output status and lets you pick your microphone."
 ) {
     compatibleWith(discord)
     section(PLUGINS)
@@ -1353,6 +1451,48 @@ val keepBluetoothAudioClear = bytecodePatch(
             val count = keepBluetoothA2dp(method)
             if (count != site.calls) throw PatchException("${site.owner}->${site.name}: $count hands-free calls, expected ${site.calls}")
         }
+        hookEffectiveAudioDevice(Fingerprint(
+            definingClass = "Lcom/discord/audio/DiscordAudioManager2;",
+            name = "getEffectiveAudioDevice",
+            returnType = "Lcom/discord/audio/AndroidAudioDevice;",
+            parameters = listOf()
+        ).method)
+        hookSetActiveEmit(Fingerprint(
+            definingClass = "Lcom/discord/audio/DiscordAudioManager2;",
+            name = "setActiveAudioDevice",
+            returnType = "V",
+            parameters = listOf("Lcom/discord/audio/AndroidAudioDevice;")
+        ).method)
+        hookLegacyBluetoothActive(Fingerprint(
+            definingClass = "Lcom/discord/audio/DiscordAudioManager;",
+            name = "getActiveAudioDevice",
+            returnType = "Lcom/discord/audio/SimpleDeviceType;",
+            parameters = listOf()
+        ).method)
+        hookLegacySelectDevice(Fingerprint(
+            definingClass = "Lcom/discord/audio/DiscordAudioManager;",
+            name = "setActiveAudioDevice",
+            returnType = "V",
+            parameters = listOf("Lcom/discord/audio/SimpleDeviceType;")
+        ).method)
+        hookAudioStartRecording(Fingerprint(
+            definingClass = "Lorg/webrtc/audio/WebRtcAudioRecord;",
+            name = "startRecording",
+            returnType = "Z",
+            parameters = listOf()
+        ).method)
+        hookAudioStopRecording(Fingerprint(
+            definingClass = "Lorg/webrtc/audio/WebRtcAudioRecord;",
+            name = "stopRecording",
+            returnType = "Z",
+            parameters = listOf()
+        ).method)
+        audioBridge(Fingerprint(
+            definingClass = FILE_MODULE,
+            name = "readFile",
+            returnType = "V",
+            parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;", PROMISE)
+        ).method)
         readHandsfreeContext(Fingerprint(
             definingClass = "Lcom/discord/MainApplication;",
             name = "onCreate",
@@ -1362,9 +1502,101 @@ val keepBluetoothAudioClear = bytecodePatch(
     }
 }
 
+internal const val CALL_POWER = "Lapp/venus/power/CallPower;"
+internal const val WAKELOCKS = "Lcom/discord/foreground_service/utils/Wakelocks;"
+
+/** Lets CallPower find Venus's settings file right after Application.onCreate's super call. */
+internal fun readCallPowerContext(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    val first = method.implementation?.instructions?.firstOrNull()
+    val target = (first as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)?.reference?.toString()
+    if (first?.opcode != com.android.tools.smali.dexlib2.Opcode.INVOKE_SUPER || target != "Landroid/app/Application;->onCreate()V") {
+        throw PatchException("MainApplication.onCreate no longer starts with super.onCreate()")
+    }
+    method.addInstructions(1, "invoke-static {p0}, $CALL_POWER->init(Landroid/content/Context;)V")
+}
+
+/** Routes venus-power-v1:* requests through FileModule.saveFileToGallery without affecting Discord's own calls. */
+internal fun powerBridge(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    if (method.parameterTypes.map { it.toString() } != listOf("Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", PROMISE) ||
+        method.returnType != "V" || (method.implementation?.registerCount ?: 0) - 5 < 2) {
+        throw PatchException("FileModule.saveFileToGallery ABI changed")
+    }
+    requireUnpatched(method, "venus-")
+    method.addInstructions(0, """
+        const-string v0, "venus-power-v1:"
+        invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+        move-result v0
+        if-eqz v0, :venus_save_gallery
+        invoke-static {p1, p2, p4}, $CALL_POWER->dispatch(Ljava/lang/String;Ljava/lang/String;$PROMISE)Z
+        move-result v1
+        if-eqz v1, :venus_save_gallery
+        return-void
+        :venus_save_gallery
+        nop
+    """.trimIndent())
+}
+
+/** Lets CallPower replace Discord's unacquired WifiLock + 1-hour wake lock when callSleep is enabled. */
+internal fun hookWakelocksAcquire(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    if (method.parameterTypes.map { it.toString() } != listOf("Landroid/content/Context;") ||
+        method.returnType != "V" || (method.implementation?.registerCount ?: 0) - 2 < 1) {
+        throw PatchException("Wakelocks.acquire ABI changed")
+    }
+    method.addInstructions(0, """
+        invoke-static {p1}, $CALL_POWER->onAcquire(Landroid/content/Context;)Z
+        move-result v0
+        if-eqz v0, :venus_wl_acquire
+        return-void
+        :venus_wl_acquire
+        nop
+    """.trimIndent())
+}
+
+/** Releases CallPower's wake/Wi-Fi locks and screen-off receiver when the foreground service stops. */
+internal fun hookWakelocksRelease(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) {
+    if (method.parameterTypes.isNotEmpty() || method.returnType != "V") {
+        throw PatchException("Wakelocks.release ABI changed")
+    }
+    method.addInstructions(0, "invoke-static {}, $CALL_POWER->onRelease()V")
+}
+
 @Suppress("unused")
-val forceKrispFullband = bundledPlugin("forceKrisp", "Force Krisp fullband noise cancellation",
-    "Unlocks Discord's highest-quality Krisp fullband voice noise cancellation on Android phones. Restart Discord after changing.")
+val keepCallsAliveLowPower = bytecodePatch(
+    name = "Keep calls alive & low power",
+    description = "Fixes Discord's sleeping Wi-Fi and 1-hour wake lock bugs, prevents 3-minute alone disconnects, and pauses video decoding while your phone sleeps."
+) {
+    compatibleWith(discord)
+    section(PLUGINS)
+    dependsOn(venusSettings)
+    extendWith("extensions/power.mpe")
+    execute {
+        additionalSelections += "callSleep"
+        hookWakelocksAcquire(Fingerprint(
+            definingClass = WAKELOCKS,
+            name = "acquire",
+            returnType = "V",
+            parameters = listOf("Landroid/content/Context;")
+        ).method)
+        hookWakelocksRelease(Fingerprint(
+            definingClass = WAKELOCKS,
+            name = "release",
+            returnType = "V",
+            parameters = listOf()
+        ).method)
+        powerBridge(Fingerprint(
+            definingClass = FILE_MODULE,
+            name = "saveFileToGallery",
+            returnType = "V",
+            parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", PROMISE)
+        ).method)
+        readCallPowerContext(Fingerprint(
+            definingClass = "Lcom/discord/MainApplication;",
+            name = "onCreate",
+            returnType = "V",
+            parameters = listOf()
+        ).method)
+    }
+}
 
 internal const val RNNOISE = "Lapp/venus/rnnoise/Rnnoise;"
 internal val RNNOISE_ABIS = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")

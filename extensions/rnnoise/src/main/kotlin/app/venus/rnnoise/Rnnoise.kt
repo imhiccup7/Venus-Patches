@@ -98,10 +98,25 @@ object Rnnoise {
             if (record.audioFormat != AudioFormat.ENCODING_PCM_16BIT) return
             val buffer = byteBufferField?.get(recordObj) as? ByteBuffer ?: return
             if (!buffer.isDirect) return
+            if (isAllZero(buffer, bytesRead)) return
             nativeProcess(buffer, bytesRead, record.sampleRate, record.channelCount, cachedMix, cachedVad)
         } catch (_: Throwable) {
             // Never disrupt a live voice call if an unexpected buffer or OEM AudioRecord quirk occurs.
         }
+    }
+
+    private fun isAllZero(buffer: ByteBuffer, bytesRead: Int): Boolean {
+        val limit = if (bytesRead < buffer.capacity()) bytesRead else buffer.capacity()
+        var i = 0
+        while (i + 7 < limit) {
+            if (buffer.getLong(i) != 0L) return false
+            i += 8
+        }
+        while (i < limit) {
+            if (buffer.get(i).toInt() != 0) return false
+            i++
+        }
+        return true
     }
 
     private fun ensureLibrary(): Boolean {

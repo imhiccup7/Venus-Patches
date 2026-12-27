@@ -19,7 +19,9 @@
     if (features.freeNitro) selectModules([1392, 2068, 6243, 6286, 4864, 15066, 7323, 7445]);
     if (features.noTyping) targetModules[12849] = 1;
     if (features.fakeDeafen) selectModules([14755, 18341]);
-    if (features.forceKrisp) targetModules[15145] = 1;
+    if (features.noHandsfree) targetModules[18341] = 1;
+    if (features.rnnoise) selectModules([11475, 16313]);
+    if (features.callSleep) selectModules([584, 1392, 5212, 18456]);
     if (features.quickDelete) selectModules([5400, 1128]);
     if (features.noDelete) selectModules([584, 5532, 5534, 1392, 2068, 7445, 8013, 9978, 11114]);
     if (features.jumpToTop) selectModules([12920, 12921, 12922, 9683, 7445, 5532]);
@@ -78,7 +80,7 @@
     if (features.experiments) selectModules([584, 1392, 1403]);
     if (features.hideAnything) selectModules([14015, 15735, 15736, 9419, 10331, 16133, 16225, 12892, 12897, 12901, 12908, 12909, 13780, 14204, 15590, 17157, 15046, 8805, 9052, 10858, 12942, 14988, 14994, 14925, 14998, 11678, 11679, 14197, 10939, 7158, 14182, 14101, 17156, 17263, 13151, 12000, 10838, 17949, 16773, 17265, 17881, 17869, 11164, 9978, 13759, 12696, 10650, 13769, 8494, 9873]);
     if (features.voiceOptions) { targetModules[584] = 1; targetModules[11372] = 1; targetModules[6145] = 1; }
-    const revision = "1.22.0";
+    const revision = "1.23.0";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "351.11";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.
@@ -99,7 +101,7 @@
         accountSwitcher:false, accountSwitcherYouBar:true, accountSwitcherShare:false, accountSwitcherNotify:true, appIcons:false, nitroThemes:false, customThemes:false, customThemesBackground:true, materialYou:false, materialYouColor:"wallpaper", materialYouTint:"balanced",
         iconPacks:false, iconPacksTheme:true,
         messageHighlight:false, messageHighlightThickness:2, messageHighlightBrightness:50, messageHighlightPingColor:"default", serverInfo:false, serverInfoFriends:true, serverEdit:false,
-        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, forceKrisp:false, rnnoise:false, rnnoiseMix:100, rnnoiseVad:0, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, language:"auto", hiddenFeatures:"",
+        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, micInput:"auto", rnnoise:false, rnnoiseMix:100, rnnoiseVad:0, callSleep:false, callSleepMode:"sleep", callSleepNoIdle:true, callSleepPauseVideo:true, callSleepPauseCamera:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, language:"auto", hiddenFeatures:"",
         hypeSquad:false, customIdle:false, customIdleMinutes:10, pauseInvites:false, fastDeleteChannels:false, fastDeleteChannelsConfirm:true, fastDeleteChannelsMenu:true, mutualGroupDMs:false, platformSpoof:false, platformSpoofDevice:"desktop" };
     // The settings every feature starts from, for Reset to defaults on the Backup page.
     let DEFAULT_SETTINGS = null;
@@ -117,7 +119,7 @@
             accountSwitcher: false, accountSwitcherYouBar: true, accountSwitcherShare: false, accountSwitcherNotify: true, appIcons: false, nitroThemes: false, customThemes: false, customThemesBackground: true, materialYou: false, materialYouColor: "wallpaper", materialYouTint: "balanced",
             iconPacks: false, iconPacksTheme: true,
             messageHighlight: false, messageHighlightThickness: 2, messageHighlightBrightness: 50, messageHighlightPingColor: "default", serverInfo: false, serverInfoFriends: true, serverEdit: false,
-            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, forceKrisp: false, rnnoise: false, rnnoiseMix: 100, rnnoiseVad: 0, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, language: "auto", hiddenFeatures: "",
+            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, micInput: "auto", rnnoise: false, rnnoiseMix: 100, rnnoiseVad: 0, callSleep: false, callSleepMode: "sleep", callSleepNoIdle: true, callSleepPauseVideo: true, callSleepPauseCamera: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, language: "auto", hiddenFeatures: "",
             hypeSquad: false, customIdle: false, customIdleMinutes: 10, pauseInvites: false, fastDeleteChannels: false, fastDeleteChannelsConfirm: true, fastDeleteChannelsMenu: true, mutualGroupDMs: false, platformSpoof: false, platformSpoofDevice: "desktop"
         }));
     }
@@ -448,7 +450,7 @@
     function acceptedSetting(key, value) {
         if (!owns(settings, key) || typeof value !== typeof settings[key]) return undefined;
         if (key === "readAllMode" && !READ_ALL_MODES.includes(value) || key === "gestureOwn" && !GESTURE_OWN_MODES.includes(value) ||
-            key === "translateTarget" && !TRANSLATE_TARGETS.includes(value) || key === "translateLanguage" && !TRANSLATE_LANGUAGES.includes(value) || key === "translateMode" && !TRANSLATE_MODES.includes(value) || key === "translateAsk" && !TRANSLATE_ASKS.includes(value) || key === "tenorGifsSource" && !TENOR_SOURCES.includes(value) || key === "voiceOptionsOutput" && !VOICE_OUTPUTS.includes(value) || key === "voiceOptionsExitSound" && !(value === "" || typeof value === "string" && VOICE_SOUND_ID.test(value)) ||
+            key === "translateTarget" && !TRANSLATE_TARGETS.includes(value) || key === "translateLanguage" && !TRANSLATE_LANGUAGES.includes(value) || key === "translateMode" && !TRANSLATE_MODES.includes(value) || key === "translateAsk" && !TRANSLATE_ASKS.includes(value) || key === "tenorGifsSource" && !TENOR_SOURCES.includes(value) || key === "voiceOptionsOutput" && !VOICE_OUTPUTS.includes(value) || key === "callSleepMode" && !["sleep", "background"].includes(value) || key === "micInput" && !["auto", "phone", "wired", "bluetooth"].includes(value) || key === "voiceOptionsExitSound" && !(value === "" || typeof value === "string" && VOICE_SOUND_ID.test(value)) ||
             (key === "systemFontSource" || key === "systemEmojiSource") && !FONT_SOURCES.includes(value) ||
             key === "messageHighlightThickness" && !HIGHLIGHT_THICKNESSES.includes(value) || key === "language" && !isLanguage(value)) return undefined;
         if (key === "messageHighlightPingColor" || key === "noDeleteColor") return isHighlightColor(value) ? normalizeHighlightColor(value) : undefined;
@@ -532,6 +534,16 @@
             if (!VOICE_OUTPUTS.includes(value)) return false;
             if (settings.voiceOptionsOutput === value && status.storage !== "loading" && status.storage !== "waiting") return true;
             settings.voiceOptionsOutput = value; dirty.add(key); save(); notify(key); return true;
+        }
+        if (key === "callSleepMode") {
+            if (!["sleep", "background"].includes(value)) return false;
+            if (settings.callSleepMode === value && status.storage !== "loading" && status.storage !== "waiting") return true;
+            settings.callSleepMode = value; dirty.add(key); save(); notify(key); later(() => callSleepSync("setting"), 0); return true;
+        }
+        if (key === "micInput") {
+            if (!["auto", "phone", "wired", "bluetooth"].includes(value)) return false;
+            if (settings.micInput === value && status.storage !== "loading" && status.storage !== "waiting") return true;
+            settings.micInput = value; dirty.add(key); save(); notify(key); later(() => audioSetMic(value), 0); return true;
         }
         if (key === "voiceOptionsExitSound") {
             if (!(value === "" || typeof value === "string" && VOICE_SOUND_ID.test(value))) return false;
@@ -702,6 +714,8 @@
         if (features.hideBlocked && featureFor(key) === "hideBlocked") hideBlockedChanged();
         if (features.staffTag && featureFor(key) === "staffTag") later(staffTagChanged, 0);
         if (features.bulkDelete && key === "bulkDelete" && !value) bulkDeleteCancel();
+        if (features.callSleep && featureFor(key) === "callSleep") later(() => callSleepSync("setting"), 0);
+        if (features.noHandsfree && key === "noHandsfree") later(audioRefreshStatus, 50);
         if (features.bulkDelete && (key === "bulkDeleteIncludeCached" || key === "noDelete") && bulkDelete.active) { bulkDeletePruneKept(); bulkDeleteRedrawAll(); }
         if (features.experiments && key === "experiments") { if (value) experimentsEnable(); else if (experiments.unlocked && !backup.restoring) later(experimentsAskReopen, 0); }
         if (features.quests || features.badges || features.userNotif || features.removedAlerts) backgroundSync();
@@ -1181,7 +1195,7 @@
     const featureFor = key => {
         const cached = featureTable[key];
         if (cached !== undefined) return cached;
-        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^rnnoise[A-Z]/.test(key) ? "rnnoise" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : key;
+        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^rnnoise[A-Z]/.test(key) ? "rnnoise" : /^callSleep[A-Z]/.test(key) ? "callSleep" : key === "micInput" ? "noHandsfree" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : key;
     };
     // Section titles are read whenever Discord draws the list, so they follow the language too. "Venus" is a name.
     function section(label, keys) {
@@ -1216,7 +1230,7 @@
         hiddenChannels:[8495, "LockIcon"], systemFont:[16730, "LettersIcon"], systemEmoji:[13827, "ChatSmileIcon"],
         youBarSettings:[7368, "SettingsIcon"], quests:[13929, "QuestsIcon"],
         badges:[9211, "TrophyIcon"], userNotif:[9045, "BellIcon"], accountSwitcher:[8489, "GroupIcon"], appIcons:[8506, "AppsIcon"],
-        compressUploads:[11636, "FileUpIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], forceKrisp:[13531, "WaveformIcon"], rnnoise:[11492, "MicrophoneIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
+        compressUploads:[11636, "FileUpIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], rnnoise:[11492, "MicrophoneIcon"], callSleep:[12666, "PhoneIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
         hypeSquad:[18747, "HomeIcon"], customIdle:[14205, "UserClockIcon"], pauseInvites:[8676, "PauseIcon"], fastDeleteChannels:[18679, "ChannelListIcon"], mutualGroupDMs:[8489, "GroupIcon"], platformSpoof:[5133, "UserPlatformIcon"]};
     const venusIcons = new Map();
     function venusIcon(id, name, fallback) {
@@ -1290,9 +1304,9 @@
         removedAlerts:["Removed", "Unfriend", "Friend", "Kicked", "Banned", "Server", "Left", "Alert", "Notifier", "Relationship", "Connection", "Removed connection alerts", "Relationship notifier", "Notify"],
         cleanChannels:["Emoji", "Symbols and dividers", "Fancy letters", "Spaces instead of dashes", "Spaces in channel names", "general chat", "Categories", "Channel names", "Decorations"],
         experiments:["Dev Tools", "Experiments", "Experiment", "Developer", "Staff"],
-        noHandsfree:["Bluetooth", "Headphones", "Hands-free", "Calls", "Voice channels", "Microphone"],
-        forceKrisp:["Krisp", "Fullband", "Noise suppression", "Noise cancellation", "Voice quality", "Calls", "Microphone", "Audio"],
+        noHandsfree:["Bluetooth", "Headphones", "Hands-free", "Calls", "Voice channels", "Microphone", "Mic", "Input", "USB", "Wired", "Output", "Icon"],
         rnnoise:["RNNoise", "Noise suppression", "Noise cancellation", "Background noise", "Microphone", "Voice quality", "Calls", "VAD", "Gate", "Offline", "Strength"],
+        callSleep:["Sleep", "Battery", "Power", "Low power", "Disconnect", "Wake lock", "Wi-Fi", "Calls", "Voice channels", "Screen off", "Idle", "Background"],
         voiceOptions:["Soundboard", "Goodbye sound", "Call volume", "Chime volume", "Mute everyone", "Speaker", "Earpiece", "Bluetooth", "Wired headset", "Headphones", "Output", "Join chime", "Leave chime", "Voice channels", "Notification", "Mute"],
         fakeDeafen:["Deafen", "Fake deafen", "Headphones", "Calls", "Voice channels", "Microphone"],
         bulkDelete:["Select Messages", "Select all", "Delete", "Clear kept deleted messages", "Include kept deleted messages", "Ask before deleting"],
@@ -1820,9 +1834,9 @@
         // Advanced
         toggle("advanced", "experiments", "Unlock Discord experiments", "Adds Dev Tools to Settings, to try features Discord is still testing.");
         withOptions("advanced", "voiceOptions", "VENUS_VOICEOPTIONS", "Voice channel options", "Choose the volume, audio output and sounds for voice channels.", "Voice channel options", VoiceOptionsSettings);
-        toggle("advanced", "noHandsfree", "Keep Bluetooth audio clear in calls", "Headphones stay in music quality in calls. Your phone's mic picks up your voice.");
+        withOptions("advanced", "noHandsfree", "VENUS_NOHANDSFREE", "Keep Bluetooth audio clear in calls", "Headphones stay in music quality in calls. Fixes Bluetooth output status and lets you pick your microphone.", "Bluetooth & mic", NoHandsfreeSettings);
         withOptions("advanced", "rnnoise", "VENUS_RNNOISE", "RNNoise noise suppression", "Suppresses background noise in calls using the open-source RNNoise neural network. Works offline on all Android phones.", "RNNoise", RnnoiseSettings);
-        toggle("advanced", "forceKrisp", "Force Krisp fullband noise cancellation", "Unlocks Discord's highest-quality Krisp fullband voice noise cancellation on Android phones. Restart Discord after changing.");
+        withOptions("advanced", "callSleep", "VENUS_CALLSLEEP", "Keep calls alive & low power", "Keeps calls connected while your phone sleeps and cuts battery use by pausing video decoding.", "Call sleep mode", CallSleepSettings);
         withOptions("advanced", "fakeDeafen", "VENUS_FAKEDEAFEN", "Fake deafen", "Look deafened in a call while you can still hear. Choose whether your mic stays muted.", "Fake deafen", FakeDeafenSettings);
         withOptions("quests", "badges", "VENUS_BADGES", "Complete badges automatically", "Plays real PC games in the background for game time and unique games.", "Badges", BadgeSettings);
         const listed = [["Messages", groups.messages], ["Sending", groups.sending], ["People", groups.people],
@@ -3351,15 +3365,391 @@
         } catch (_) {}
         return false;
     }
-    // Force Krisp fullband noise cancellation: module 15145 checks getDeviceMediaPerformanceClass() >= 31.
-    function forceKrispHook(orig, self, args) {
-        if (enabled("forceKrisp")) return true;
-        return orig.apply(self, args);
+    // RNNoise UI replacement for Discord's Noise Suppression picker (11475 VoiceProcessingOptions & 16313 NoiseSuppressionKrispSetting).
+    // Replaces the non-working Krisp option and Krisp branding with live RNNoise / Standard / None controls.
+    function rnnoiseModeValue() {
+        if (enabled("rnnoise")) return "RNNOISE";
+        try {
+            const media = inspectedExport(2014, "default");
+            if (media && typeof media.getNoiseSuppression === "function" && media.getNoiseSuppression()) return "STANDARD";
+        } catch (_) {}
+        return "NONE";
     }
-    forceKrispHook.call0 = function (orig, self) {
-        if (enabled("forceKrisp")) return true;
-        return orig.call(self);
-    };
+    function rnnoiseSetMode(mode) {
+        const audio = inspectedExport(5343, "default");
+        if (mode === "RNNOISE") {
+            setSetting("rnnoise", true);
+            try { if (audio && typeof audio.setNoiseCancellation === "function") audio.setNoiseCancellation(false); } catch (_) {}
+            try { if (audio && typeof audio.setNoiseSuppression === "function") audio.setNoiseSuppression(false); } catch (_) {}
+        } else if (mode === "STANDARD") {
+            setSetting("rnnoise", false);
+            try { if (audio && typeof audio.setNoiseCancellation === "function") audio.setNoiseCancellation(false); } catch (_) {}
+            try { if (audio && typeof audio.setNoiseSuppression === "function") audio.setNoiseSuppression(true); } catch (_) {}
+        } else {
+            setSetting("rnnoise", false);
+            try { if (audio && typeof audio.setNoiseCancellation === "function") audio.setNoiseCancellation(false); } catch (_) {}
+            try { if (audio && typeof audio.setNoiseSuppression === "function") audio.setNoiseSuppression(false); } catch (_) {}
+        }
+    }
+    function rnnoiseSubLabel() {
+        return settings.rnnoiseVad > 0
+            ? tr("Offline neural \u00b7 {mix}% \u00b7 Gate {vad}%", {mix:settings.rnnoiseMix, vad:settings.rnnoiseVad})
+            : tr("Offline neural \u00b7 {mix}%", {mix:settings.rnnoiseMix});
+    }
+    function VenusNoiseSuppressionSection() {
+        useSettings("rnnoise");
+        const [, bump] = React.useState(0);
+        React.useEffect(() => {
+            const media = inspectedExport(2014, "default");
+            if (!media || typeof media.addChangeListener !== "function") return undefined;
+            const onChange = () => bump(n => n + 1);
+            try { media.addChangeListener(onChange); } catch (_) { return undefined; }
+            return () => { try { if (typeof media.removeChangeListener === "function") media.removeChangeListener(onChange); } catch (_) {} };
+        }, []);
+        const ui = reviewUI();
+        if (!React || !RN) return null;
+        const RadioGroup = inspectedExport(6540, "TableRadioGroup"), RadioRow = inspectedExport(6539, "TableRadioRow");
+        const Text = inspectedExport(5187, "Text");
+        const value = rnnoiseModeValue();
+        const rows = [
+            ["RNNOISE", tr("RNNoise"), rnnoiseSubLabel()],
+            ["STANDARD", tr("Standard"), tr("Discord's built-in noise suppression")],
+            ["NONE", tr("None"), null]
+        ];
+        const footer = el(RN.View, {style:{paddingHorizontal:16, paddingTop:6, paddingBottom:8}},
+            Text ? el(Text, {variant:"text-xs/normal", color:"text-muted"}, tr("Powered by RNNoise (open-source, runs offline on your phone)."))
+                : el(RN.Text, {style:{color:"#949ba4", fontSize:12}}, tr("Powered by RNNoise (open-source, runs offline on your phone).")));
+        if (RadioGroup && RadioRow) {
+            return el(RN.View, null,
+                el(RadioGroup, {title:tr("Noise Suppression"), hasIcons:false, value, onChange:next => { if (next !== value) haptic("SELECTION"); rnnoiseSetMode(next); }},
+                    rows.map(([id, label, subLabel]) => el(RadioRow, {key:id, value:id, label, subLabel}))),
+                footer);
+        }
+        const Group = ui.TableRowGroup || RN.View;
+        return el(RN.View, null,
+            el(Group, {title:tr("Noise Suppression")},
+                rows.map(([id, label, subLabel]) => ui.TableRow && el(ui.TableRow, {key:id, label:(value === id ? "\u2713 " : "") + label, subLabel, onPress:() => rnnoiseSetMode(id)}))),
+            footer);
+    }
+    function rnnoiseKrispSettingHook(exports) {
+        const def = exports && exports.default;
+        if (!def || typeof def !== "object") return exports;
+        return replaceValue(exports, "default", Object.assign({}, def, {
+            useOptions() {
+                useSettings("rnnoise");
+                return [
+                    {value:"RNNOISE", label:tr("RNNoise"), disabled:false},
+                    {value:"STANDARD", label:tr("Standard"), disabled:false},
+                    {value:"NONE", label:tr("None"), disabled:false}
+                ];
+            },
+            useValue() {
+                useSettings("rnnoise");
+                return rnnoiseModeValue();
+            },
+            onValueChange(next) { rnnoiseSetMode(next); }
+        }));
+    }
+    // Keep calls alive & low power (callSleep): native CallPower (extensions/power) fixes Discord's unacquired
+    // WifiLock and 1-hour wake lock expiry, reports screen-off state through FileModule.saveFileToGallery, and this JS layer
+    // suppresses 3-minute alone disconnects and pauses incoming video decoding while the phone sleeps.
+    const POWER_PREFIX = "venus-power-v1:";
+    const callSleep = {initialized:false, appState:"active", sleeping:false, recheckTimer:null, pausedUsers:new Set(),
+        status:{screenOff:false, ignoringBattery:false, callActive:false, wakeHeld:false, wifiHeld:false}, listeners:new Set()};
+    function powerCall(action) {
+        if (!files || typeof files.saveFileToGallery !== "function") return Promise.reject(new Error("unavailable"));
+        return Promise.resolve().then(() => files.saveFileToGallery(POWER_PREFIX + action, "", ""));
+    }
+    function callSleepEmit() { callSleep.listeners.forEach(fn => { try { fn(); } catch (_) {} }); }
+    function callSleepRefreshStatus() {
+        return powerCall("status").then(raw => {
+            try {
+                const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+                if (parsed && typeof parsed === "object") {
+                    callSleep.status = {
+                        screenOff:!!parsed.screenOff,
+                        ignoringBattery:!!parsed.ignoringBattery,
+                        callActive:!!parsed.callActive,
+                        wakeHeld:!!parsed.wakeHeld,
+                        wifiHeld:!!parsed.wifiHeld
+                    };
+                    callSleepEmit();
+                }
+            } catch (_) {}
+            return callSleep.status;
+        }).catch(() => callSleep.status);
+    }
+    function callSleepInCall() {
+        try {
+            const vs = inspectedExport(5212, "default");
+            if (vs && typeof vs.getCurrentClientVoiceChannelId === "function") return vs.getCurrentClientVoiceChannelId() != null;
+        } catch (_) {}
+        return false;
+    }
+    function callSleepClearRecheck() {
+        if (callSleep.recheckTimer) {
+            try { if (typeof global.clearTimeout === "function") global.clearTimeout(callSleep.recheckTimer); } catch (_) {}
+            callSleep.recheckTimer = null;
+        }
+    }
+    function callSleepPauseVideos() {
+        if (!settings.callSleepPauseVideo && !settings.callSleepPauseCamera) return;
+        try {
+            const audio = inspectedExport(5343, "default");
+            const media = inspectedExport(2014, "default");
+            if (!audio) return;
+            if (settings.callSleepPauseVideo && typeof audio.setDisableLocalVideo === "function") {
+                const vs = inspectedExport(5212, "default");
+                const channelId = vs && typeof vs.getCurrentClientVoiceChannelId === "function" ? vs.getCurrentClientVoiceChannelId() : null;
+                const states = channelId != null && vs && typeof vs.getVoiceStatesForChannel === "function" ? vs.getVoiceStatesForChannel(channelId) : null;
+                const me = userStore && typeof userStore.getCurrentUser === "function" ? (userStore.getCurrentUser() || {}).id : null;
+                if (states && typeof states === "object") {
+                    for (const uid of Object.keys(states)) {
+                        if (uid === me || callSleep.pausedUsers.has(uid)) continue;
+                        const already = media && typeof media.isLocalVideoDisabled === "function" ? media.isLocalVideoDisabled(uid) : false;
+                        if (!already) {
+                            callSleep.pausedUsers.add(uid);
+                            audio.setDisableLocalVideo(uid, "DISABLED", "default", false, false);
+                        }
+                    }
+                }
+            }
+            if (settings.callSleepPauseCamera && typeof audio.setVideoEnabled === "function") {
+                const camOn = media && typeof media.isVideoEnabled === "function" ? media.isVideoEnabled() : false;
+                if (camOn) audio.setVideoEnabled(false);
+            }
+        } catch (_) {}
+    }
+    function callSleepResumeVideos() {
+        if (!callSleep.pausedUsers.size) return;
+        try {
+            const audio = inspectedExport(5343, "default");
+            if (audio && typeof audio.setDisableLocalVideo === "function") {
+                callSleep.pausedUsers.forEach(uid => {
+                    try { audio.setDisableLocalVideo(uid, "MANUAL_ENABLED", "default", false, false); } catch (_) {}
+                });
+            }
+        } catch (_) {}
+        callSleep.pausedUsers.clear();
+    }
+    function callSleepSetSleeping(next) {
+        if (next === callSleep.sleeping) return;
+        callSleep.sleeping = next;
+        if (next) {
+            dlog("I", "callSleep", "entering low power mode");
+            callSleepPauseVideos();
+        } else {
+            dlog("I", "callSleep", "exiting low power mode");
+            callSleepResumeVideos();
+        }
+        callSleepEmit();
+    }
+    function callSleepSync(reason) {
+        if (!enabled("callSleep") || !callSleepInCall()) {
+            callSleepClearRecheck();
+            callSleepSetSleeping(false);
+            if (reason === "setting") callSleepRefreshStatus();
+            return;
+        }
+        if (callSleep.appState === "active") {
+            callSleepClearRecheck();
+            callSleepSetSleeping(false);
+            callSleepRefreshStatus();
+            return;
+        }
+        if (settings.callSleepMode === "background") {
+            callSleepClearRecheck();
+            callSleepSetSleeping(true);
+            return;
+        }
+        callSleepRefreshStatus().then(st => {
+            if (!enabled("callSleep") || !callSleepInCall() || callSleep.appState === "active") {
+                callSleepClearRecheck();
+                callSleepSetSleeping(false);
+                return;
+            }
+            if (st && st.screenOff) {
+                callSleepClearRecheck();
+                callSleepSetSleeping(true);
+            } else if (!callSleep.recheckTimer && typeof global.setTimeout === "function") {
+                // One delayed check covers leaving Discord right before tapping the power button.
+                callSleep.recheckTimer = global.setTimeout(() => {
+                    callSleep.recheckTimer = null;
+                    if (enabled("callSleep") && callSleepInCall() && callSleep.appState !== "active") {
+                        callSleepRefreshStatus().then(st2 => {
+                            if (st2 && st2.screenOff && enabled("callSleep") && callSleepInCall() && callSleep.appState !== "active")
+                                callSleepSetSleeping(true);
+                        });
+                    }
+                }, 3000);
+            }
+        });
+    }
+    function callSleepInit(disp) {
+        if (callSleep.initialized || !disp || typeof disp.subscribe !== "function") return;
+        callSleep.initialized = true;
+        try { disp.subscribe("VOICE_CHANNEL_SELECT", () => later(() => callSleepSync("voice"), 0)); } catch (_) {}
+        try { disp.subscribe("RTC_CONNECTION_STATE", ev => {
+            if (ev && ev.state === "DISCONNECTED") { callSleepClearRecheck(); callSleepSetSleeping(false); }
+            else later(() => callSleepSync("rtc"), 0);
+        }); } catch (_) {}
+        try { disp.subscribe("LOGOUT", () => { callSleepClearRecheck(); callSleepSetSleeping(false); }); } catch (_) {}
+        try {
+            if (RN && RN.AppState && typeof RN.AppState.addEventListener === "function") {
+                callSleep.appState = RN.AppState.currentState || "active";
+                RN.AppState.addEventListener("change", next => {
+                    callSleep.appState = next || "active";
+                    callSleepSync("appstate");
+                });
+            }
+        } catch (_) {}
+    }
+    function callSleepIdleHook(exports) {
+        try {
+            const mgr = exports && exports.default;
+            const timeout = mgr && mgr.idleTimeout;
+            if (timeout && typeof timeout.start === "function" && !timeout.start.__venusCallSleep) {
+                const origStart = timeout.start;
+                const wrapped = function () {
+                    if (enabled("callSleep") && settings.callSleepNoIdle) return;
+                    return origStart.apply(this, arguments);
+                };
+                wrapped.__venusCallSleep = true;
+                timeout.start = wrapped;
+            }
+        } catch (_) {}
+        return exports;
+    }
+    // Keep Bluetooth audio clear & microphone input selector (noHandsfree / micInput): native Handsfree (extensions/audio)
+    // fixes reported Bluetooth output status and switches AudioRecord's preferred input via FileModule.readFile.
+    const AUDIO_PREFIX = "venus-audio-v1:";
+    const audioState = {listeners:new Set(), status:{micInput:"auto", callActive:false, noHandsfree:false, btConnected:false,
+        btName:"", phoneMicName:"", wiredMicName:"", btMicName:"", activeMicKind:"none", activeMicName:""}};
+    function audioEmit() { audioState.listeners.forEach(fn => { try { fn(); } catch (_) {} }); }
+    function audioCall(action, arg) {
+        if (!files || typeof files.readFile !== "function") return Promise.reject(new Error("unavailable"));
+        return Promise.resolve().then(() => files.readFile(AUDIO_PREFIX + action, arg || ""));
+    }
+    function applyAudioStatus(raw) {
+        try {
+            const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+            if (parsed && typeof parsed === "object") {
+                audioState.status = {
+                    micInput:typeof parsed.micInput === "string" ? parsed.micInput : settings.micInput,
+                    callActive:!!parsed.callActive,
+                    noHandsfree:!!parsed.noHandsfree,
+                    btConnected:!!parsed.btConnected,
+                    btName:typeof parsed.btName === "string" ? parsed.btName : "",
+                    phoneMicName:typeof parsed.phoneMicName === "string" ? parsed.phoneMicName : "",
+                    wiredMicName:typeof parsed.wiredMicName === "string" ? parsed.wiredMicName : "",
+                    btMicName:typeof parsed.btMicName === "string" ? parsed.btMicName : "",
+                    activeMicKind:typeof parsed.activeMicKind === "string" ? parsed.activeMicKind : "none",
+                    activeMicName:typeof parsed.activeMicName === "string" ? parsed.activeMicName : ""
+                };
+                audioEmit();
+            }
+        } catch (_) {}
+    }
+    function audioRefreshStatus() {
+        return audioCall("status", "").then(applyAudioStatus).catch(() => {});
+    }
+    function audioSetMic(mode) {
+        return audioCall("set-mic", mode).then(applyAudioStatus).catch(() => {});
+    }
+    function micShortLabel(mode) {
+        if (mode === "phone") return tr("Phone mic");
+        if (mode === "wired") return tr("Wired / USB mic");
+        if (mode === "bluetooth") return tr("Bluetooth mic");
+        return tr("Auto");
+    }
+    function micOptionHint(mode, st) {
+        if (mode === "phone") return st.phoneMicName ? st.phoneMicName + " \u00b7 " + tr("Keeps Bluetooth output clear") : tr("Built-in mic \u00b7 Keeps Bluetooth output clear");
+        if (mode === "wired") return st.wiredMicName ? st.wiredMicName + " \u00b7 " + tr("Keeps Bluetooth output clear") : tr("Uses Auto until a wired or USB mic connects.");
+        if (mode === "bluetooth") return st.btMicName ? st.btMicName + " \u00b7 " + tr("Uses hands-free quality on classic Bluetooth") : tr("Uses hands-free quality on classic Bluetooth");
+        return tr("Let Android pick automatically.");
+    }
+    function VenusAudioInputSheet(props) {
+        useSettings("micInput");
+        useSettings("noHandsfree");
+        const [, bump] = React.useState(0);
+        React.useEffect(() => {
+            const onUpdate = () => bump(n => n + 1);
+            audioState.listeners.add(onUpdate);
+            audioRefreshStatus();
+            return () => { audioState.listeners.delete(onUpdate); };
+        }, []);
+        const ui = reviewUI();
+        const RadioGroup = inspectedExport(6540, "TableRadioGroup"), RadioRow = inspectedExport(6539, "TableRadioRow");
+        const Text = inspectedExport(5187, "Text");
+        const st = audioState.status;
+        const value = settings.micInput || "auto";
+        const rows = [
+            ["auto", tr("Auto"), micOptionHint("auto", st)],
+            ["phone", tr("Phone microphone"), micOptionHint("phone", st)],
+            ["wired", tr("Wired / USB microphone"), micOptionHint("wired", st)],
+            ["bluetooth", tr("Bluetooth headset mic"), micOptionHint("bluetooth", st)]
+        ];
+        const select = next => {
+            if (next !== value) haptic("SELECTION");
+            setSetting("micInput", next);
+            if (ui.sheets && typeof ui.sheets.hideActionSheet === "function" && props && props.sheetKey) {
+                try { ui.sheets.hideActionSheet(props.sheetKey); } catch (_) {}
+            }
+        };
+        const body = RadioGroup && RadioRow
+            ? el(RadioGroup, {title:tr("Microphone input"), hasIcons:false, value, onChange:select},
+                rows.map(([id, label, subLabel]) => el(RadioRow, {key:id, value:id, label, subLabel})))
+            : el(ui.TableRowGroup || RN.View, {title:tr("Microphone input")},
+                rows.map(([id, label, subLabel]) => ui.TableRow ? el(ui.TableRow, {key:id, label:(value === id ? "\u2713 " : "") + label, subLabel, onPress:() => select(id)}) : null));
+        const note = el(RN.View, {style:{paddingHorizontal:16, paddingTop:8, paddingBottom:16}},
+            Text ? el(Text, {variant:"text-xs/normal", color:"text-muted"}, tr("Phone and wired mics keep Bluetooth headphones in high-quality audio. Classic Bluetooth mics switch to hands-free quality."))
+                : el(RN.Text, {style:{color:"#949ba4", fontSize:12}}, tr("Phone and wired mics keep Bluetooth headphones in high-quality audio. Classic Bluetooth mics switch to hands-free quality.")));
+        const inner = el(RN.View, {style:{paddingHorizontal:16, paddingBottom:8}}, body, note);
+        if (ui.ActionSheet && ui.Header) {
+            return el(ui.ActionSheet, {scrollable:false},
+                el(ui.Header, {title:tr("Change Audio Input")}),
+                inner);
+        }
+        return inner;
+    }
+    function showAudioInputSelector() {
+        const ui = reviewUI();
+        if (!ui.showSheet) return;
+        const key = "VenusAudioInputSheet";
+        try { ui.showSheet({key, content:el(VenusAudioInputSheet, {sheetKey:key}), stackingBehavior:"stack"}); } catch (_) {}
+    }
+    function VenusAudioInputButton() {
+        useSettings("micInput");
+        const [, bump] = React.useState(0);
+        React.useEffect(() => {
+            const onUpdate = () => bump(n => n + 1);
+            audioState.listeners.add(onUpdate);
+            audioRefreshStatus();
+            return () => { audioState.listeners.delete(onUpdate); };
+        }, []);
+        if (!React || !RN) return null;
+        const rowMod = inspectedExport(6457, "TableRow");
+        const RowIcon = inspectedExport(6465, "TableRowIcon");
+        const RowArrow = inspectedExport(6466, "TableRowArrow");
+        const MicIcon = venusIcon(11492, "MicrophoneIcon");
+        if (!rowMod) return null;
+        const sub = audioState.status.activeMicName && audioState.status.callActive
+            ? micShortLabel(settings.micInput) + " \u00b7 " + audioState.status.activeMicName
+            : micShortLabel(settings.micInput);
+        return el(rowMod, {
+            key:"venus-audio-input",
+            label:tr("Change Audio Input"),
+            subLabel:sub,
+            icon:RowIcon && MicIcon ? el(RowIcon, {source:MicIcon}) : null,
+            trailing:RowArrow ? el(RowArrow, null) : null,
+            onPress:showAudioInputSelector
+        });
+    }
+    function audioInputRow(orig, self, args) {
+        const row = orig.apply(self, args);
+        if (!features.noHandsfree || !React || !RN || !row) return row;
+        return el(React.Fragment, null, row, el(VenusAudioInputButton, {key:"venus-audio-input"}));
+    }
     function fakeDeafSet(on) {
         const known = fakeDeafState();
         if (on === fakeDeaf.on) return;
@@ -8076,6 +8466,45 @@
         if (!ui.ActionSheet || typeof ui.showSheet !== "function") return;
         try { ui.showSheet({key:FIX_SITE_SHEET, content:el(FixSiteSheet, {siteId}), stackingBehavior:"stack"}); } catch (_) {}
     }
+    function NoHandsfreeSettings() {
+        useSettings("noHandsfree");
+        useSettings("micInput");
+        const [, bump] = React.useState(0);
+        React.useEffect(() => {
+            const onUpdate = () => bump(n => n + 1);
+            audioState.listeners.add(onUpdate);
+            audioRefreshStatus();
+            return () => { audioState.listeners.delete(onUpdate); };
+        }, []);
+        const ui = reviewUI();
+        if (!React || !RN) return null;
+        const on = enabled("noHandsfree");
+        const st = audioState.status;
+        const RadioGroup = inspectedExport(6540, "TableRadioGroup"), RadioRow = inspectedExport(6539, "TableRadioRow");
+        const value = settings.micInput || "auto";
+        const btTitle = st.btConnected ? tr("Bluetooth headphones connected") : tr("Keep Bluetooth audio clear");
+        const btBody = st.btConnected && st.btName
+            ? st.btName + " \u00b7 " + (value === "bluetooth" ? tr("Using hands-free mode for Bluetooth mic") : tr("Playing in high-quality audio mode"))
+            : st.activeMicName && st.callActive
+            ? tr("Active microphone") + ": " + st.activeMicName
+            : tr("Connect Bluetooth headphones to keep calls in music quality.");
+        const rows = [
+            ["auto", tr("Auto"), micOptionHint("auto", st)],
+            ["phone", tr("Phone microphone"), micOptionHint("phone", st)],
+            ["wired", tr("Wired / USB microphone"), micOptionHint("wired", st)],
+            ["bluetooth", tr("Bluetooth headset mic"), micOptionHint("bluetooth", st)]
+        ];
+        const micPicker = RadioGroup && RadioRow
+            ? el(RadioGroup, {key:"mic", title:tr("Microphone input"), hasIcons:false, value, onChange:next => { if (next !== value) haptic("SELECTION"); setSetting("micInput", next); }},
+                rows.map(([id, label, subLabel]) => el(RadioRow, {key:id, value:id, label, subLabel})))
+            : el(ui.TableRowGroup || RN.View, {key:"mic", title:tr("Microphone input")},
+                rows.map(([id, label, subLabel]) => ui.TableRow ? el(ui.TableRow, {key:id, label:(value === id ? "\u2713 " : "") + label, subLabel, onPress:() => setSetting("micInput", id)}) : null));
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(13214, "HeadphonesIcon"), "noHandsfree")
+                : VenusStatusCard({key:"status", title:btTitle, body:btBody, IconComponent:venusIcon(13214, "HeadphonesIcon"), accent:st.btConnected}),
+            micPicker,
+            footnote("btMicNote", "Phone and wired mics keep Bluetooth headphones in high-quality audio. Classic Bluetooth mics switch to hands-free quality.")]);
+    }
     function RnnoiseSettings() {
         useSettings("rnnoise");
         const ui = reviewUI();
@@ -8093,6 +8522,47 @@
                 inputLabel:tr("Percentage, 0 to 100"), format:percent, presets:vadSteps, onChange:value => setSetting("rnnoiseVad", value),
                 hint:"Softly quiets the mic when no speech is detected. Set to 0% to turn off."}),
             footnote("rnnoiseNote", "Runs locally on your phone's mic in real time. Changes apply right away and work with Keep Bluetooth audio clear in calls.")]);
+    }
+    function CallSleepSettings() {
+        useSettings("callSleep");
+        const [, bump] = React.useState(0);
+        React.useEffect(() => {
+            const onUpdate = () => bump(n => n + 1);
+            callSleep.listeners.add(onUpdate);
+            callSleepRefreshStatus();
+            return () => { callSleep.listeners.delete(onUpdate); };
+        }, []);
+        const ui = reviewUI();
+        if (!React || !RN) return null;
+        const on = enabled("callSleep"), Group = ui.TableRowGroup || RN.View, Switch = ui.TableSwitchRow;
+        const st = callSleep.status;
+        const title = callSleep.sleeping ? tr("Ultra low power active")
+            : st.wakeHeld || st.wifiHeld ? tr("Call locks active")
+            : tr("Ready for your next call");
+        const body = st.wakeHeld && st.wifiHeld
+            ? tr("Keeping CPU and Wi-Fi awake while you're in a call.")
+            : st.wakeHeld
+            ? tr("Keeping CPU awake while you're in a call.")
+            : st.ignoringBattery
+            ? tr("Battery optimization is off. Locks turn on automatically in calls.")
+            : tr("Turn off battery optimization below so Android won't stop calls.");
+        const batteryLabel = st.ignoringBattery ? tr("Unrestricted") : tr("Restricted \u2014 tap to open settings");
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(12666, "PhoneIcon"), "callSleep")
+                : VenusStatusCard({key:"status", body, title, IconComponent:venusIcon(12666, "PhoneIcon"), accent:callSleep.sleeping || st.wakeHeld || st.wifiHeld}),
+            radioGroup(ui, "mode", "Low power mode activates", "callSleepMode", on, [
+                ["sleep", "When phone sleeps (screen off)", "Starts after your screen turns off during a call."],
+                ["background", "Whenever Discord is in background", "Also saves power when you switch to another app."]]),
+            el(Group, {key:"rules", title:tr("During sleep and calls")},
+                switchRow(Switch, "callSleepNoIdle", "Prevent 3-minute alone disconnect", "Stops Discord from leaving a call after 3 minutes when you're alone."),
+                switchRow(Switch, "callSleepPauseVideo", "Pause video decoding when sleeping", "Stops receiving other people's video while sleeping and restores it when you wake."),
+                switchRow(Switch, "callSleepPauseCamera", "Turn off my camera when sleeping", "Turns your camera off automatically when low power mode starts.")),
+            el(Group, {key:"android", title:tr("Android battery setting")},
+                ui.TableRow ? el(ui.TableRow, {key:"battery", label:tr("Battery optimization"), subLabel:batteryLabel,
+                    icon:rowIcon(10733, "ShieldIcon"), disabled:!on, onPress:() => {
+                        powerCall("battery-settings").then(() => later(callSleepRefreshStatus, 1000)).catch(() => {});
+                    }}) : null),
+            footnote("callSleepNote", "Fixes Discord's missing Wi-Fi lock and 1-hour wake lock limit only during calls. Locks release immediately when the call ends.")]);
     }
     // Laid out by when each part acts: joining (call volume, where calls play), the chimes Discord plays as people come
     // and go, and leaving (a goodbye sound for everyone). Each volume picker only shows once its part is on.
@@ -22956,10 +23426,17 @@
             case 5400: return features.quickDelete || features.noConfirmPin || features.fastDeleteChannels ? replaceValue(exports, "default", hookExport(exports.default, "show", quickConfirm)) : exports;
             case 5534: if (features.noDelete) { messageRecords = exports; restoreDeleted(); } return exports;
             case 14755: return features.fakeDeafen && exports && exports.default ? fakeDeafAttach(exports) : exports;
-            case 18341: return features.fakeDeafen ? hookComponent(exports, fakeDeafSwitch, "DeafenSwitch") : exports;
-            case 15145: return features.forceKrisp ? hookExport(exports, "default", forceKrispHook) : exports;
+            case 18341: {
+                let out = exports;
+                if (features.fakeDeafen) out = hookComponent(out, fakeDeafSwitch, "DeafenSwitch");
+                if (features.noHandsfree) out = hookComponent(out, audioInputRow, "AudioRouteButton");
+                return out;
+            }
+            case 11475: return features.rnnoise ? replaceValue(exports, "VoiceProcessingOptions", VenusNoiseSuppressionSection) : exports;
+            case 16313: return features.rnnoise ? rnnoiseKrispSettingHook(exports) : exports;
+            case 18456: return features.callSleep ? callSleepIdleHook(exports) : exports;
             case 1392:
-                if (exports && exports.default && (features.validUser || features.splitMessages || features.fixEmbeds || features.translate || features.userNotif || features.removedAlerts || features.accountSwitcher || features.appIcons || features.nitroThemes || features.messageHighlight || features.serverInfo || features.noDelete || features.reviewDB || features.platformIndicators || features.hiddenChannels || features.gestures || features.freeNitro || features.badges || features.bulkDelete || features.experiments || features.quietReplies || features.silentEdit || features.silentDelete || features.localEdit))
+                if (exports && exports.default && (features.validUser || features.splitMessages || features.fixEmbeds || features.translate || features.userNotif || features.removedAlerts || features.accountSwitcher || features.appIcons || features.nitroThemes || features.messageHighlight || features.serverInfo || features.noDelete || features.reviewDB || features.platformIndicators || features.hiddenChannels || features.gestures || features.freeNitro || features.badges || features.bulkDelete || features.experiments || features.quietReplies || features.silentEdit || features.silentDelete || features.localEdit || features.callSleep))
                     userStore = exports.default;
                 if (features.noDelete || features.reviewDB || features.platformIndicators || features.hiddenChannels) restoreDeleted();
                 return exports;
@@ -23003,6 +23480,7 @@
                 if (features.expandBar && exports && exports.default) expandBarInit(exports.default);
                 if (features.experiments && exports && exports.default) experimentsInit(exports.default);
                 if (features.voiceOptions && exports && exports.default) voiceOptionsInit(exports.default);
+                if (features.callSleep && exports && exports.default) callSleepInit(exports.default);
                 if ((features.messageHighlight || features.bulkDelete || features.localEdit) && exports && exports.default && !dispatcher)
                     dispatcher = exports.default.dispatch.bind(exports.default);
                 if ((features.noDelete || features.reviewDB || features.hiddenChannels) && id === 584) {
