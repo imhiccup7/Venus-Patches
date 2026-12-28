@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-28T05:22:26",
-  "description": "### \u2728 New Features\n\n* **Discord:** Add `Online duration` patch: tracks how long friends (or all users Discord sends) spend in Online, Idle, Do Not Disturb, and Offline / Invisible while Discord is running, with per-mode totals, matching status icons, profile cards, and a live list\n\n### \ud83d\udc1b Bug Fixes\n\n* **Discord - Keep calls alive & low power:** Fixed turning the switch on mid-call not attaching wake and Wi-Fi locks until rejoining the call\n\n### \ud83d\udd27 Improvements\n\n* **Discord - Troubleshooting:** Include Android 11+ recent process exit reasons (low memory, freezer, battery/OEM kills, crashes and ANRs) in exported logs\n* **Discord - Keep calls alive & low power:** Show last Android process exit reason and recent lock/screen event log on the Call sleep mode page\n",
-  "download_url": "https://github.com/imhiccup7/Venus-Patches/releases/download/v1.24.0/patches-1.24.0.mpp",
-  "page_url": "https://github.com/imhiccup7/Venus-Patches/releases/tag/v1.24.0",
+  "created_at": "2026-12-28T06:21:42",
+  "description": "### \ud83d\udc1b Bug Fixes\n\n* **Discord - Online duration:** Fixed the feature not appearing in Venus settings or running its hooks after patching\n",
+  "download_url": "https://github.com/imhiccup7/Venus-Patches/releases/download/v1.24.1/patches-1.24.1.mpp",
+  "page_url": "https://github.com/imhiccup7/Venus-Patches/releases/tag/v1.24.1",
   "signature_download_url": "",
-  "version": "1.24.0"
+  "version": "1.24.1"
 }
