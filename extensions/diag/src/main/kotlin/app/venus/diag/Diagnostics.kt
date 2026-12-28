@@ -483,6 +483,63 @@ object Diagnostics {
         return out.toString()
     }
 
+    private fun exitReasonName(reason: Int): String = when (reason) {
+        ApplicationExitInfo.REASON_ANR -> "ANR"
+        ApplicationExitInfo.REASON_CRASH -> "CRASH"
+        ApplicationExitInfo.REASON_CRASH_NATIVE -> "CRASH_NATIVE"
+        ApplicationExitInfo.REASON_DEPENDENCY_DIED -> "DEPENDENCY_DIED"
+        ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> "EXCESSIVE_RESOURCE_USAGE"
+        ApplicationExitInfo.REASON_EXIT_SELF -> "EXIT_SELF"
+        ApplicationExitInfo.REASON_FREEZER -> "FREEZER"
+        ApplicationExitInfo.REASON_INITIALIZATION_FAILURE -> "INITIALIZATION_FAILURE"
+        ApplicationExitInfo.REASON_LOW_MEMORY -> "LOW_MEMORY"
+        ApplicationExitInfo.REASON_OTHER -> "OTHER"
+        ApplicationExitInfo.REASON_PERMISSION_CHANGE -> "PERMISSION_CHANGE"
+        ApplicationExitInfo.REASON_SIGNALED -> "SIGNALED"
+        ApplicationExitInfo.REASON_USER_REQUESTED -> "USER_REQUESTED"
+        ApplicationExitInfo.REASON_USER_STOPPED -> "USER_STOPPED"
+        else -> "REASON_" + reason
+    }
+
+    private fun exitImportanceName(importance: Int): String = when (importance) {
+        ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND -> "FOREGROUND"
+        ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND_SERVICE -> "FOREGROUND_SERVICE"
+        ActivityManager.RunningAppProcessInfo.IMPORTANCE_VISIBLE -> "VISIBLE"
+        ActivityManager.RunningAppProcessInfo.IMPORTANCE_PERCEPTIBLE -> "PERCEPTIBLE"
+        ActivityManager.RunningAppProcessInfo.IMPORTANCE_SERVICE -> "SERVICE"
+        ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED -> "CACHED"
+        ActivityManager.RunningAppProcessInfo.IMPORTANCE_GONE -> "GONE"
+        else -> "IMP_" + importance
+    }
+
+    private fun recentExits(c: Context): String {
+        if (Build.VERSION.SDK_INT < 30) return "(requires Android 11+)\n"
+        return try {
+            val am = c.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+            val list = am.getHistoricalProcessExitReasons(c.packageName, 0, 10)
+            if (list.isEmpty()) return "(none recorded)\n"
+            val out = java.lang.StringBuilder()
+            var i = 0
+            while (i < list.size) {
+                val info = list.get(i)
+                val desc = info.description
+                out.append(stamp(info.timestamp))
+                    .append("  ").append(exitReasonName(info.reason))
+                    .append(" (status ").append(info.status)
+                    .append(", ").append(exitImportanceName(info.importance))
+                    .append(", PSS ").append(mb(info.pss * 1024L))
+                    .append(", RSS ").append(mb(info.rss * 1024L))
+                    .append(", ").append(info.processName).append(')')
+                if (desc != null && desc.length > 0) out.append(" — ").append(desc)
+                out.append('\n')
+                i++
+            }
+            out.toString()
+        } catch (error: Throwable) {
+            "(unavailable: " + error + ")\n"
+        }
+    }
+
     // ---------------------------------------------------------------- small helpers (Java APIs only)
 
     private fun stamp(ms: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date(ms))
@@ -595,6 +652,11 @@ object Diagnostics {
         val out = java.lang.StringBuilder(128 * 1024)
         header(out, "Troubleshooting report")
         details(out)
+        val c = app
+        if (c != null) {
+            section(out, "Recent process exits (Android 11+)")
+            out.append(recentExits(c))
+        }
         threads(out, null)
         section(out, "Logcat (this process, last 5000 lines, repeated stack traces shortened)")
         val log = squeeze(logcat(5000, true))

@@ -22,6 +22,7 @@
     if (features.noHandsfree) targetModules[18341] = 1;
     if (features.rnnoise) selectModules([11475, 16313]);
     if (features.callSleep) selectModules([584, 1392, 5212, 18456]);
+    if (features.onlineTime) selectModules([584, 1392, 4855, 5207, 14101]);
     if (features.quickDelete) selectModules([5400, 1128]);
     if (features.noDelete) selectModules([584, 5532, 5534, 1392, 2068, 7445, 8013, 9978, 11114]);
     if (features.jumpToTop) selectModules([12920, 12921, 12922, 9683, 7445, 5532]);
@@ -80,7 +81,7 @@
     if (features.experiments) selectModules([584, 1392, 1403]);
     if (features.hideAnything) selectModules([14015, 15735, 15736, 9419, 10331, 16133, 16225, 12892, 12897, 12901, 12908, 12909, 13780, 14204, 15590, 17157, 15046, 8805, 9052, 10858, 12942, 14988, 14994, 14925, 14998, 11678, 11679, 14197, 10939, 7158, 14182, 14101, 17156, 17263, 13151, 12000, 10838, 17949, 16773, 17265, 17881, 17869, 11164, 9978, 13759, 12696, 10650, 13769, 8494, 9873]);
     if (features.voiceOptions) { targetModules[584] = 1; targetModules[11372] = 1; targetModules[6145] = 1; }
-    const revision = "1.23.0";
+    const revision = "1.24.0";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "351.11";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.
@@ -101,7 +102,7 @@
         accountSwitcher:false, accountSwitcherYouBar:true, accountSwitcherShare:false, accountSwitcherNotify:true, appIcons:false, nitroThemes:false, customThemes:false, customThemesBackground:true, materialYou:false, materialYouColor:"wallpaper", materialYouTint:"balanced",
         iconPacks:false, iconPacksTheme:true,
         messageHighlight:false, messageHighlightThickness:2, messageHighlightBrightness:50, messageHighlightPingColor:"default", serverInfo:false, serverInfoFriends:true, serverEdit:false,
-        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, micInput:"auto", rnnoise:false, rnnoiseMix:100, rnnoiseVad:0, callSleep:false, callSleepMode:"sleep", callSleepNoIdle:true, callSleepPauseVideo:true, callSleepPauseCamera:false, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, language:"auto", hiddenFeatures:"",
+        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, micInput:"auto", rnnoise:false, rnnoiseMix:100, rnnoiseVad:0, callSleep:false, callSleepMode:"sleep", callSleepNoIdle:true, callSleepPauseVideo:true, callSleepPauseCamera:false, onlineTime:false, onlineTimeFriendsOnly:true, onlineTimeProfile:true, onlineTimeShowStatus:true, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, language:"auto", hiddenFeatures:"",
         hypeSquad:false, customIdle:false, customIdleMinutes:10, pauseInvites:false, fastDeleteChannels:false, fastDeleteChannelsConfirm:true, fastDeleteChannelsMenu:true, mutualGroupDMs:false, platformSpoof:false, platformSpoofDevice:"desktop" };
     // The settings every feature starts from, for Reset to defaults on the Backup page.
     let DEFAULT_SETTINGS = null;
@@ -119,7 +120,7 @@
             accountSwitcher: false, accountSwitcherYouBar: true, accountSwitcherShare: false, accountSwitcherNotify: true, appIcons: false, nitroThemes: false, customThemes: false, customThemesBackground: true, materialYou: false, materialYouColor: "wallpaper", materialYouTint: "balanced",
             iconPacks: false, iconPacksTheme: true,
             messageHighlight: false, messageHighlightThickness: 2, messageHighlightBrightness: 50, messageHighlightPingColor: "default", serverInfo: false, serverInfoFriends: true, serverEdit: false,
-            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, micInput: "auto", rnnoise: false, rnnoiseMix: 100, rnnoiseVad: 0, callSleep: false, callSleepMode: "sleep", callSleepNoIdle: true, callSleepPauseVideo: true, callSleepPauseCamera: false, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, language: "auto", hiddenFeatures: "",
+            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, micInput: "auto", rnnoise: false, rnnoiseMix: 100, rnnoiseVad: 0, callSleep: false, callSleepMode: "sleep", callSleepNoIdle: true, callSleepPauseVideo: true, callSleepPauseCamera: false, onlineTime: false, onlineTimeFriendsOnly: true, onlineTimeProfile: true, onlineTimeShowStatus: true, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, language: "auto", hiddenFeatures: "",
             hypeSquad: false, customIdle: false, customIdleMinutes: 10, pauseInvites: false, fastDeleteChannels: false, fastDeleteChannelsConfirm: true, fastDeleteChannelsMenu: true, mutualGroupDMs: false, platformSpoof: false, platformSpoofDevice: "desktop"
         }));
     }
@@ -714,7 +715,10 @@
         if (features.hideBlocked && featureFor(key) === "hideBlocked") hideBlockedChanged();
         if (features.staffTag && featureFor(key) === "staffTag") later(staffTagChanged, 0);
         if (features.bulkDelete && key === "bulkDelete" && !value) bulkDeleteCancel();
+        if (features.callSleep && key === "callSleep") later(() => powerCall("sync", value ? "on" : "off").then(applyCallPowerStatus).catch(() => {}), 0);
         if (features.callSleep && featureFor(key) === "callSleep") later(() => callSleepSync("setting"), 0);
+        if (features.onlineTime && key === "onlineTime" && value) later(onlineTimeSeed, 0);
+        if (features.onlineTime && key === "onlineTimeFriendsOnly") later(() => { if (value) onlineTimePrune(); else onlineTimeSeed(); }, 0);
         if (features.noHandsfree && key === "noHandsfree") later(audioRefreshStatus, 50);
         if (features.bulkDelete && (key === "bulkDeleteIncludeCached" || key === "noDelete") && bulkDelete.active) { bulkDeletePruneKept(); bulkDeleteRedrawAll(); }
         if (features.experiments && key === "experiments") { if (value) experimentsEnable(); else if (experiments.unlocked && !backup.restoring) later(experimentsAskReopen, 0); }
@@ -1195,7 +1199,7 @@
     const featureFor = key => {
         const cached = featureTable[key];
         if (cached !== undefined) return cached;
-        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^rnnoise[A-Z]/.test(key) ? "rnnoise" : /^callSleep[A-Z]/.test(key) ? "callSleep" : key === "micInput" ? "noHandsfree" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : key;
+        return featureTable[key] = key === "reviewWarning" ? "reviewDB" : key === "emojis" || key === "stickers" || key === "hyperlinks" ? "freeNitro" : /^noDelete[A-Z]/.test(key) ? "noDelete" : /^pi[A-Z]/.test(key) ? "platformIndicators" : key === "pastelAll" || key === "pastelContent" ? "pastelize" : key === "readAllMode" ? "readAll" : /^compressUploads[A-Z]/.test(key) ? "compressUploads" : /^quests[A-Z]/.test(key) ? "quests" : /^badges[A-Z]/.test(key) ? "badges" : /^gesture[A-Z]/.test(key) ? "gestures" : /^translate[A-Z]/.test(key) ? "translate" : /^removedAlerts[A-Z]/.test(key) ? "removedAlerts" : /^userNotif[A-Z]/.test(key) ? "userNotif" : /^accountSwitcher[A-Z]/.test(key) ? "accountSwitcher" : /^hiddenChannels[A-Z]/.test(key) ? "hiddenChannels" : /^customThemes[A-Z]/.test(key) ? "customThemes" : /^materialYou[A-Z]/.test(key) ? "materialYou" : /^iconPacks[A-Z]/.test(key) ? "iconPacks" : /^messageHighlight[A-Z]/.test(key) ? "messageHighlight" : /^serverInfo[A-Z]/.test(key) ? "serverInfo" : /^fixEmbeds[A-Z]/.test(key) ? "fixEmbeds" : /^tenorGifs[A-Z]/.test(key) ? "tenorGifs" : /^hideBlocked[A-Z]/.test(key) ? "hideBlocked" : /^bulkDelete[A-Z]/.test(key) ? "bulkDelete" : /^expandBar[A-Z]/.test(key) ? "expandBar" : key === "systemFontSource" ? "systemFont" : key === "systemEmojiSource" ? "systemEmoji" : /^cleanChannels[A-Z]/.test(key) ? "cleanChannels" : /^voiceOptions[A-Z]/.test(key) ? "voiceOptions" : /^rnnoise[A-Z]/.test(key) ? "rnnoise" : /^callSleep[A-Z]/.test(key) ? "callSleep" : /^onlineTime[A-Z]/.test(key) ? "onlineTime" : key === "micInput" ? "noHandsfree" : /^anonFiles[A-Z]/.test(key) ? "anonFiles" : /^staffTag[A-Z]/.test(key) ? "staffTag" : /^fullImages[A-Z]/.test(key) ? "fullImages" : /^alwaysTrust[A-Z]/.test(key) ? "alwaysTrust" : /^quietReplies[A-Z]/.test(key) ? "quietReplies" : /^viewRaw[A-Z]/.test(key) ? "viewRaw" : /^hideAnything[A-Z]/.test(key) ? "hideAnything" : /^guildLurk[A-Z]/.test(key) ? "guildLurk" : /^customIdle[A-Z]/.test(key) ? "customIdle" : /^fastDeleteChannels[A-Z]/.test(key) ? "fastDeleteChannels" : /^platformSpoof[A-Z]/.test(key) ? "platformSpoof" : /^silentEdit[A-Z]/.test(key) ? "silentEdit" : /^localEdit[A-Z]/.test(key) ? "localEdit" : /^listenAlong[A-Z]/.test(key) ? "listenAlong" : /^backgroundMedia[A-Z]/.test(key) ? "backgroundMedia" : /^fakeDeafen[A-Z]/.test(key) ? "fakeDeafen" : key;
     };
     // Section titles are read whenever Discord draws the list, so they follow the language too. "Venus" is a name.
     function section(label, keys) {
@@ -1230,7 +1234,7 @@
         hiddenChannels:[8495, "LockIcon"], systemFont:[16730, "LettersIcon"], systemEmoji:[13827, "ChatSmileIcon"],
         youBarSettings:[7368, "SettingsIcon"], quests:[13929, "QuestsIcon"],
         badges:[9211, "TrophyIcon"], userNotif:[9045, "BellIcon"], accountSwitcher:[8489, "GroupIcon"], appIcons:[8506, "AppsIcon"],
-        compressUploads:[11636, "FileUpIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], rnnoise:[11492, "MicrophoneIcon"], callSleep:[12666, "PhoneIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
+        compressUploads:[11636, "FileUpIcon"], customThemes:[16412, "EyeDropperIcon"], iconPacks:[11449, "ImageSparkleIcon"], messageHighlight:[17627, "PaintbrushThinIcon"], serverInfo:[5145, "CircleInformationIcon"], serverEdit:[10023, "PencilIcon"], fixEmbeds:[13836, "EmbedIcon"], tenorGifs:[10051, "GifIcon"], nitroThemes:[11733, "SparklesIcon"], materialYou:[16320, "PaintPaletteIcon"], hideBlocked:[11619, "ChatShieldIcon"], bulkDelete:[7144, "CircleCheckIcon"], experiments:[16650, "BeakerIcon"], cleanChannels:[12158, "MagicWandIcon"], noHandsfree:[13214, "HeadphonesIcon"], rnnoise:[11492, "MicrophoneIcon"], callSleep:[12666, "PhoneIcon"], onlineTime:[5150, "ClockIcon"], voiceOptions:[8501, "VoiceNormalIcon"], staffTag:[10563, "CrownIcon"], removedAlerts:[5135, "UserMinusIcon"], hideAnything:[10561, "XLargeIcon"], fullImages:[12328, "ImagesIcon"], alwaysTrust:[10733, "ShieldIcon"], noConfirmPin:[10641, "PinIcon"], clickableMentions:[8490, "AtIcon"], expandBar:[16089, "FullscreenEnterIcon"], quietReplies:[10654, "BellSlashIcon"], viewRaw:[12003, "FileIcon"], timeoutDuration:[5150, "ClockIcon"], dndBanners:[13603, "BellZIcon"], voiceDownload:[5143, "DownloadIcon"], cloneExpressions:[11657, "ImagePlusIcon"], listenAlong:[13214, "HeadphonesIcon"], backgroundMedia:[8674, "PlayIcon"], landscapeFull:[16089, "FullscreenEnterIcon"], silentLeave:[11384, "DoorExitIcon"], guildLurk:[6929, "EyeIcon"], silentEdit:[13745, "PencilSparkleIcon"], silentDelete:[5148, "TrashIcon"], localEdit:[10023, "PencilIcon"],
         hypeSquad:[18747, "HomeIcon"], customIdle:[14205, "UserClockIcon"], pauseInvites:[8676, "PauseIcon"], fastDeleteChannels:[18679, "ChannelListIcon"], mutualGroupDMs:[8489, "GroupIcon"], platformSpoof:[5133, "UserPlatformIcon"]};
     const venusIcons = new Map();
     function venusIcon(id, name, fallback) {
@@ -1307,6 +1311,7 @@
         noHandsfree:["Bluetooth", "Headphones", "Hands-free", "Calls", "Voice channels", "Microphone", "Mic", "Input", "USB", "Wired", "Output", "Icon"],
         rnnoise:["RNNoise", "Noise suppression", "Noise cancellation", "Background noise", "Microphone", "Voice quality", "Calls", "VAD", "Gate", "Offline", "Strength"],
         callSleep:["Sleep", "Battery", "Power", "Low power", "Disconnect", "Wake lock", "Wi-Fi", "Calls", "Voice channels", "Screen off", "Idle", "Background"],
+        onlineTime:["Online", "Duration", "How long", "Timer", "Since", "Status", "Idle", "DND", "Friends", "Last seen", "Presence", "Profile"],
         voiceOptions:["Soundboard", "Goodbye sound", "Call volume", "Chime volume", "Mute everyone", "Speaker", "Earpiece", "Bluetooth", "Wired headset", "Headphones", "Output", "Join chime", "Leave chime", "Voice channels", "Notification", "Mute"],
         fakeDeafen:["Deafen", "Fake deafen", "Headphones", "Calls", "Voice channels", "Microphone"],
         bulkDelete:["Select Messages", "Select all", "Delete", "Clear kept deleted messages", "Include kept deleted messages", "Ask before deleting"],
@@ -1804,6 +1809,7 @@
         withOptions("messages", "localEdit", "VENUS_LOCALEDIT", "Edit messages locally", "Change how any message reads on this phone. Only you see it.", "Edit locally", LocalEditSettings);
         withOptions("people", "reviewDB", "VENUS_REVIEWDB", "User and server reviews", "Read and write ReviewDB reviews on profiles and servers.", "Reviews", ReviewSettings);
         withOptions("people", "userNotif", "VENUS_USERNOTIF", "User activity notifications", "Get notified when chosen people change status, type or message.", "Activity notifications", UserNotifSettings);
+        withOptions("people", "onlineTime", "VENUS_ONLINETIME", "Online duration", "Shows how long your friends have been online or idle while Discord is running.", "Online duration", OnlineTimeSettings);
         // The two logs open from their feature's page, one level below it, like Discord's own nested settings.
         if (features.noDelete) { route("VENUS_NODELETE_LOG", "Message log", [], "VENUS_NODELETE", iconFor("noDelete")); next.VENUS_NODELETE_LOG.screen.getComponent = () => MessageLogPage; logScreens.messages = next.VENUS_NODELETE_LOG.screen; }
         if (features.userNotif) { route("VENUS_USERNOTIF_LOG", "Activity log", [], "VENUS_USERNOTIF", iconFor("userNotif")); next.VENUS_USERNOTIF_LOG.screen.getComponent = () => ActivityLogPage; logScreens.activity = next.VENUS_USERNOTIF_LOG.screen; }
@@ -3454,30 +3460,43 @@
     // WifiLock and 1-hour wake lock expiry, reports screen-off state through FileModule.saveFileToGallery, and this JS layer
     // suppresses 3-minute alone disconnects and pauses incoming video decoding while the phone sleeps.
     const POWER_PREFIX = "venus-power-v1:";
-    const callSleep = {initialized:false, appState:"active", sleeping:false, recheckTimer:null, pausedUsers:new Set(),
-        status:{screenOff:false, ignoringBattery:false, callActive:false, wakeHeld:false, wifiHeld:false}, listeners:new Set()};
-    function powerCall(action) {
+    const callSleep = {initialized:false, appState:"active", sleeping:false, recheckTimer:null, pausedUsers:new Set(), seenEvents:new Set(),
+        status:{screenOff:false, ignoringBattery:false, callActive:false, serviceActive:false, wakeHeld:false, wifiHeld:false, events:[], lastExit:null}, listeners:new Set()};
+    function powerCall(action, arg) {
         if (!files || typeof files.saveFileToGallery !== "function") return Promise.reject(new Error("unavailable"));
-        return Promise.resolve().then(() => files.saveFileToGallery(POWER_PREFIX + action, "", ""));
+        return Promise.resolve().then(() => files.saveFileToGallery(POWER_PREFIX + action, arg || "", ""));
     }
     function callSleepEmit() { callSleep.listeners.forEach(fn => { try { fn(); } catch (_) {} }); }
-    function callSleepRefreshStatus() {
-        return powerCall("status").then(raw => {
-            try {
-                const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-                if (parsed && typeof parsed === "object") {
-                    callSleep.status = {
-                        screenOff:!!parsed.screenOff,
-                        ignoringBattery:!!parsed.ignoringBattery,
-                        callActive:!!parsed.callActive,
-                        wakeHeld:!!parsed.wakeHeld,
-                        wifiHeld:!!parsed.wifiHeld
-                    };
-                    callSleepEmit();
+    function applyCallPowerStatus(raw) {
+        try {
+            const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+            if (parsed && typeof parsed === "object") {
+                const events = Array.isArray(parsed.events) ? parsed.events.filter(x => typeof x === "string") : [];
+                for (let i = 0; i < events.length; i++) {
+                    const line = events[i];
+                    if (!callSleep.seenEvents.has(line)) {
+                        callSleep.seenEvents.add(line);
+                        dlog("I", "callSleep", line);
+                    }
                 }
-            } catch (_) {}
-            return callSleep.status;
-        }).catch(() => callSleep.status);
+                if (callSleep.seenEvents.size > 120) callSleep.seenEvents.clear();
+                callSleep.status = {
+                    screenOff:!!parsed.screenOff,
+                    ignoringBattery:!!parsed.ignoringBattery,
+                    callActive:!!parsed.callActive,
+                    serviceActive:!!parsed.serviceActive,
+                    wakeHeld:!!parsed.wakeHeld,
+                    wifiHeld:!!parsed.wifiHeld,
+                    events,
+                    lastExit:parsed.lastExit && typeof parsed.lastExit === "object" ? parsed.lastExit : null
+                };
+                callSleepEmit();
+            }
+        } catch (_) {}
+        return callSleep.status;
+    }
+    function callSleepRefreshStatus() {
+        return powerCall("status", "").then(applyCallPowerStatus).catch(() => callSleep.status);
     }
     function callSleepInCall() {
         try {
@@ -3749,6 +3768,243 @@
         const row = orig.apply(self, args);
         if (!features.noHandsfree || !React || !RN || !row) return row;
         return el(React.Fragment, null, row, el(VenusAudioInputButton, {key:"venus-audio-input"}));
+    }
+    // Online duration (onlineTime): observes Discord's own PRESENCE_UPDATES / CONNECTION_OPEN events (no polling, no network)
+    // and records how long tracked users (friends by default) spend in Online, Idle, Do Not Disturb, and Offline / Invisible.
+    const ONLINE_MAX_USERS = 1000, ONLINE_MAX_SEEN = 500;
+    const onlineTracker = {initialized:false, users:new Map(), lastSeen:new Map(), listeners:new Set()};
+    function onlineTimeEmit() {
+        if (!onlineTracker.listeners.size) return;
+        onlineTracker.listeners.forEach(fn => { try { fn(); } catch (_) {} });
+    }
+    function onlineTimeNormStatus(raw) {
+        if (raw === "online" || raw === "idle" || raw === "dnd") return raw;
+        return "offline";
+    }
+    function onlineTimeIsTracked(userId) {
+        if (typeof userId !== "string" || !userId) return false;
+        try {
+            const uStore = userStore || inspectedExport(1392, "default");
+            const me = uStore && typeof uStore.getCurrentUser === "function" ? uStore.getCurrentUser() : null;
+            if (me && me.id === userId) return false;
+        } catch (_) {}
+        if (!settings.onlineTimeFriendsOnly) return true;
+        try {
+            const rel = inspectedExport(4855, "default");
+            if (rel && typeof rel.isFriend === "function") return !!rel.isFriend(userId);
+        } catch (_) {}
+        return false;
+    }
+    function onlineTimePrune() {
+        let changed = false;
+        onlineTracker.users.forEach((_, uid) => {
+            if (!onlineTimeIsTracked(uid)) { onlineTracker.users.delete(uid); changed = true; }
+        });
+        onlineTracker.lastSeen.forEach((_, uid) => {
+            if (!onlineTimeIsTracked(uid)) { onlineTracker.lastSeen.delete(uid); changed = true; }
+        });
+        if (changed) onlineTimeEmit();
+    }
+    function onlineTimeRecord(userId, rawStatus, exact) {
+        if (!onlineTimeIsTracked(userId)) return false;
+        const next = onlineTimeNormStatus(rawStatus);
+        const now = Date.now();
+        const prev = onlineTracker.users.get(userId);
+        if (next === "offline") {
+            if (!prev) return false;
+            onlineTracker.users.delete(userId);
+            onlineTracker.lastSeen.set(userId, {at:now, lastStatus:prev.status, sessionMs:Math.max(0, now - prev.sessionSince), exact:prev.exact});
+            if (onlineTracker.lastSeen.size > ONLINE_MAX_SEEN) {
+                const oldest = onlineTracker.lastSeen.keys().next().value;
+                if (oldest !== undefined) onlineTracker.lastSeen.delete(oldest);
+            }
+            return true;
+        }
+        if (!prev) {
+            if (!settings.onlineTimeFriendsOnly && onlineTracker.users.size >= ONLINE_MAX_USERS) {
+                const oldest = onlineTracker.users.keys().next().value;
+                if (oldest !== undefined) onlineTracker.users.delete(oldest);
+            }
+            onlineTracker.users.set(userId, {sessionSince:now, statusSince:now, status:next, exact:!!exact, statusExact:!!exact, totals:{online:0, idle:0, dnd:0}});
+            onlineTracker.lastSeen.delete(userId);
+            return true;
+        }
+        if (prev.status !== next) {
+            const elapsed = Math.max(0, now - prev.statusSince);
+            if (prev.totals && typeof prev.totals[prev.status] === "number") prev.totals[prev.status] += elapsed;
+            prev.status = next;
+            prev.statusSince = now;
+            prev.statusExact = true;
+            return true;
+        }
+        return false;
+    }
+    function onlineTimeSeed() {
+        let changed = false;
+        try {
+            const pres = inspectedExport(5207, "default");
+            const rel = inspectedExport(4855, "default");
+            if (!pres || typeof pres.getStatus !== "function") return false;
+            if (settings.onlineTimeFriendsOnly) {
+                const ids = rel && typeof rel.getFriendIDs === "function" ? rel.getFriendIDs() : [];
+                if (Array.isArray(ids)) {
+                    for (let i = 0; i < ids.length; i++) {
+                        const id = ids[i];
+                        if (typeof id === "string" && onlineTimeRecord(id, pres.getStatus(id), false)) changed = true;
+                    }
+                }
+            } else {
+                const uStore = userStore || inspectedExport(1392, "default");
+                const users = uStore && typeof uStore.getUsers === "function" ? uStore.getUsers() : null;
+                if (users && typeof users === "object") {
+                    const keys = Object.keys(users);
+                    for (let i = 0; i < keys.length && onlineTracker.users.size < ONLINE_MAX_USERS; i++) {
+                        if (onlineTimeRecord(keys[i], pres.getStatus(keys[i]), false)) changed = true;
+                    }
+                }
+            }
+            if (changed) onlineTimeEmit();
+        } catch (_) {}
+        return changed;
+    }
+    function onlineTimeEvent(ev) {
+        if (!ev || !enabled("onlineTime")) return;
+        const t = ev.type;
+        if (t === "LOGOUT") {
+            onlineTracker.users.clear();
+            onlineTracker.lastSeen.clear();
+            onlineTimeEmit();
+            return;
+        }
+        if (t === "CONNECTION_OPEN" || t === "CONNECTION_OPEN_SUPPLEMENTAL" || t === "PRESENCES_REPLACE") {
+            let changed = onlineTimeSeed();
+            if (Array.isArray(ev.presences)) {
+                for (let i = 0; i < ev.presences.length; i++) {
+                    const p = ev.presences[i];
+                    if (p && p.user && typeof p.user.id === "string" && onlineTimeRecord(p.user.id, p.status, false)) changed = true;
+                }
+            }
+            if (changed) onlineTimeEmit();
+            return;
+        }
+        if (t === "PRESENCE_UPDATES" && Array.isArray(ev.updates)) {
+            let changed = false;
+            for (let i = 0; i < ev.updates.length; i++) {
+                const u = ev.updates[i];
+                if (u && u.user && typeof u.user.id === "string" && onlineTimeRecord(u.user.id, u.status, true)) changed = true;
+            }
+            if (changed) onlineTimeEmit();
+            return;
+        }
+        if (t === "PRESENCE_UPDATE" && ev.user && typeof ev.user.id === "string") {
+            if (onlineTimeRecord(ev.user.id, ev.status, true)) onlineTimeEmit();
+        }
+    }
+    function onlineTimeInit(disp) {
+        if (onlineTracker.initialized || !disp || typeof disp.subscribe !== "function") return;
+        onlineTracker.initialized = true;
+        const events = ["CONNECTION_OPEN", "CONNECTION_OPEN_SUPPLEMENTAL", "PRESENCES_REPLACE", "PRESENCE_UPDATES", "PRESENCE_UPDATE", "LOGOUT"];
+        for (let i = 0; i < events.length; i++) {
+            try { disp.subscribe(events[i], onlineTimeEvent); } catch (_) {}
+        }
+        if (enabled("onlineTime")) later(onlineTimeSeed, 0);
+    }
+    function onlineTimeFmt(ms) {
+        const mins = Math.max(0, Math.floor(ms / 60000));
+        if (mins < 1) return tr("< 1m");
+        if (mins < 60) return tr("{n}m", {n:mins});
+        const h = Math.floor(mins / 60), m = mins % 60;
+        if (h < 24) return m > 0 ? tr("{h}h {m}m", {h, m}) : tr("{n}h", {n:h});
+        const d = Math.floor(h / 24), rh = h % 24;
+        return tr("{d}d {h}h", {d, h:rh});
+    }
+    function onlineTimeStatusWord(status) {
+        if (status === "idle") return tr("Idle");
+        if (status === "dnd") return tr("Do Not Disturb");
+        if (status === "offline") return tr("Offline / Invisible");
+        return tr("Online");
+    }
+    function onlineTimeLabel(entry, now) {
+        const useStatus = !!settings.onlineTimeShowStatus;
+        const since = useStatus ? entry.statusSince : entry.sessionSince;
+        const exact = useStatus ? entry.statusExact : entry.exact;
+        const dur = onlineTimeFmt(now - since) + (exact ? "" : "+");
+        return (useStatus ? onlineTimeStatusWord(entry.status) : tr("Online")) + " \u00b7 " + dur;
+    }
+    function onlineTimeBreakdown(entry, now) {
+        if (!settings.onlineTimeShowStatus || !entry || !entry.totals) return null;
+        const totals = {
+            online:entry.totals.online + (entry.status === "online" ? Math.max(0, now - entry.statusSince) : 0),
+            idle:entry.totals.idle + (entry.status === "idle" ? Math.max(0, now - entry.statusSince) : 0),
+            dnd:entry.totals.dnd + (entry.status === "dnd" ? Math.max(0, now - entry.statusSince) : 0)
+        };
+        const parts = [];
+        const modes = ["online", "idle", "dnd"];
+        for (let i = 0; i < modes.length; i++) {
+            const m = modes[i];
+            if (totals[m] >= 60000) parts.push(onlineTimeStatusWord(m) + " " + onlineTimeFmt(totals[m]));
+        }
+        return parts.length > 1 ? parts.join(" \u00b7 ") : null;
+    }
+    function onlineTimeStatusGlyph(status, size, bgColor) {
+        const s = size || 10;
+        const color = STATUS_HEX[status] || STATUS_HEX.offline || "#80848e";
+        if (status === "offline" || status === "invisible") {
+            return el(RN.View, {style:{width:s, height:s, borderRadius:s / 2, borderWidth:2, borderColor:color, backgroundColor:"transparent"}});
+        }
+        if (status === "idle") {
+            const cut = Math.round(s * 0.65);
+            return el(RN.View, {style:{width:s, height:s, borderRadius:s / 2, backgroundColor:color, overflow:"hidden"}},
+                el(RN.View, {style:{position:"absolute", width:cut, height:cut, borderRadius:cut / 2, top:-1, left:-1, backgroundColor:bgColor || "#2b2d31"}}));
+        }
+        if (status === "dnd") {
+            return el(RN.View, {style:{width:s, height:s, borderRadius:s / 2, backgroundColor:color, alignItems:"center", justifyContent:"center"}},
+                el(RN.View, {style:{width:Math.max(4, Math.round(s * 0.58)), height:Math.max(2, Math.round(s * 0.2)), borderRadius:1, backgroundColor:bgColor || "#2b2d31"}}));
+        }
+        return el(RN.View, {style:{width:s, height:s, borderRadius:s / 2, backgroundColor:color}});
+    }
+    function OnlineTimeCard(props) {
+        useSettings("onlineTime");
+        const [, bump] = React.useState(0);
+        React.useEffect(() => {
+            const onUpdate = () => bump(n => n + 1);
+            onlineTracker.listeners.add(onUpdate);
+            const id = typeof global.setInterval === "function" ? global.setInterval(onUpdate, 30000) : null;
+            return () => {
+                onlineTracker.listeners.delete(onUpdate);
+                if (id !== null && typeof global.clearInterval === "function") global.clearInterval(id);
+            };
+        }, []);
+        const userId = props && props.userId;
+        const s = useThemed("onlineCard", c => ({
+            bg:c.CARD_BACKGROUND_DEFAULT || "#2b2d31",
+            card:{flexDirection:"row", alignItems:"center", gap:10, backgroundColor:c.CARD_BACKGROUND_DEFAULT || "#2b2d31", borderRadius:14, paddingHorizontal:14, paddingVertical:10, marginHorizontal:16, marginTop:8}
+        }));
+        if (!React || !RN || !enabled("onlineTime") || !settings.onlineTimeProfile || !onlineTimeIsTracked(userId)) return null;
+        const entry = onlineTracker.users.get(userId);
+        const lastOff = onlineTracker.lastSeen.get(userId);
+        if (!entry && !lastOff) return null;
+        const now = Date.now();
+        const Text = inspectedExport(5187, "Text");
+        const glyph = onlineTimeStatusGlyph(entry ? entry.status : "offline", 10, s.bg);
+        const label = entry ? onlineTimeLabel(entry, now) : tr("Offline / Invisible \u00b7 {time} ago", {time:onlineTimeFmt(now - lastOff.at)});
+        const sub = entry
+            ? onlineTimeBreakdown(entry, now)
+            : lastOff.sessionMs >= 60000
+                ? tr("Was {status} for {time}", {status:onlineTimeStatusWord(lastOff.lastStatus), time:onlineTimeFmt(lastOff.sessionMs) + (lastOff.exact ? "" : "+")})
+                : null;
+        return el(RN.View, {key:"venus-online-time", style:s.card},
+            glyph,
+            el(RN.View, {style:{flex:1, gap:1}},
+                Text ? el(Text, {variant:"text-sm/semibold", color:"text-default"}, label)
+                    : el(RN.Text, {style:{color:"#f2f3f5", fontSize:13, fontWeight:"600"}}, label),
+                sub ? (Text ? el(Text, {variant:"text-xs/normal", color:"text-muted"}, sub)
+                    : el(RN.Text, {style:{color:"#949ba4", fontSize:11}}, sub)) : null));
+    }
+    function onlineTimeNote(orig, self, args) {
+        const tree = orig.apply(self, args), userId = args[0] && args[0].userId;
+        if (!React || !RN || !features.onlineTime || typeof userId !== "string") return tree;
+        return el(React.Fragment, null, tree, el(OnlineTimeCard, {key:"venus-online-time:" + userId, userId}));
     }
     function fakeDeafSet(on) {
         const known = fakeDeafState();
@@ -8547,6 +8803,10 @@
             ? tr("Battery optimization is off. Locks turn on automatically in calls.")
             : tr("Turn off battery optimization below so Android won't stop calls.");
         const batteryLabel = st.ignoringBattery ? tr("Unrestricted") : tr("Restricted \u2014 tap to open settings");
+        const exitLabel = st.lastExit
+            ? st.lastExit.reason + (st.lastExit.when ? " \u00b7 " + st.lastExit.when : "") + (st.lastExit.description ? " \u2014 " + st.lastExit.description : "")
+            : tr("No exit recorded yet");
+        const lastEvent = Array.isArray(st.events) && st.events.length ? st.events[st.events.length - 1] : tr("No lock events yet");
         return settingsBody(ui, [
             !on ? offCard("status", venusIcon(12666, "PhoneIcon"), "callSleep")
                 : VenusStatusCard({key:"status", body, title, IconComponent:venusIcon(12666, "PhoneIcon"), accent:callSleep.sleeping || st.wakeHeld || st.wifiHeld}),
@@ -8560,9 +8820,91 @@
             el(Group, {key:"android", title:tr("Android battery setting")},
                 ui.TableRow ? el(ui.TableRow, {key:"battery", label:tr("Battery optimization"), subLabel:batteryLabel,
                     icon:rowIcon(10733, "ShieldIcon"), disabled:!on, onPress:() => {
-                        powerCall("battery-settings").then(() => later(callSleepRefreshStatus, 1000)).catch(() => {});
+                        powerCall("battery-settings", "").then(() => later(callSleepRefreshStatus, 1000)).catch(() => {});
                     }}) : null),
+            el(Group, {key:"diag", title:tr("Diagnostics")},
+                ui.TableRow ? el(ui.TableRow, {key:"lastExit", label:tr("Last time Discord closed"), subLabel:exitLabel,
+                    icon:rowIcon(5145, "CircleInformationIcon"), onPress:callSleepRefreshStatus}) : null,
+                ui.TableRow ? el(ui.TableRow, {key:"events", label:tr("Lock event log"), subLabel:lastEvent,
+                    icon:rowIcon(6393, "ClipboardListIcon"), onPress:callSleepRefreshStatus}) : null),
             footnote("callSleepNote", "Fixes Discord's missing Wi-Fi lock and 1-hour wake lock limit only during calls. Locks release immediately when the call ends.")]);
+    }
+    function OnlineTimeSettings() {
+        useSettings("onlineTime");
+        const [, bump] = React.useState(0);
+        React.useEffect(() => {
+            const onUpdate = () => bump(n => n + 1);
+            onlineTracker.listeners.add(onUpdate);
+            const id = typeof global.setInterval === "function" ? global.setInterval(onUpdate, 30000) : null;
+            return () => {
+                onlineTracker.listeners.delete(onUpdate);
+                if (id !== null && typeof global.clearInterval === "function") global.clearInterval(id);
+            };
+        }, []);
+        const ui = reviewUI();
+        const theme = useThemed("onlineRowBg", c => ({bg:c.CARD_BACKGROUND_DEFAULT || "#2b2d31"}));
+        if (!React || !RN) return null;
+        const on = enabled("onlineTime"), Group = ui.TableRowGroup || RN.View, Switch = ui.TableSwitchRow;
+        const now = Date.now();
+        const uStore = userStore || inspectedExport(1392, "default");
+        const userName = uid => {
+            try {
+                const u = uStore && typeof uStore.getUser === "function" ? uStore.getUser(uid) : null;
+                if (u) return u.globalName || u.global_name || u.username || uid;
+            } catch (_) {}
+            return uid;
+        };
+        const rows = [], recent = [];
+        if (on) {
+            onlineTracker.users.forEach((entry, uid) => {
+                if (!onlineTimeIsTracked(uid)) return;
+                rows.push({uid, name:userName(uid), entry, dur:now - entry.sessionSince});
+            });
+            rows.sort((a, b) => b.dur - a.dur);
+            onlineTracker.lastSeen.forEach((info, uid) => {
+                if (!onlineTimeIsTracked(uid)) return;
+                recent.push({uid, name:userName(uid), info});
+            });
+            recent.sort((a, b) => b.info.at - a.info.at);
+        }
+        const visible = rows.slice(0, 25), visibleRecent = recent.slice(0, 10);
+        const count = rows.length;
+        const statusTitle = pl(count, "{n} person online", "{n} people online");
+        const statusBody = settings.onlineTimeFriendsOnly
+            ? tr("Tracking your friends while Discord is running.")
+            : tr("Tracking users Discord sends while running.");
+        return settingsBody(ui, [
+            !on ? offCard("status", venusIcon(5150, "ClockIcon"), "onlineTime")
+                : VenusStatusCard({key:"status", title:statusTitle, body:statusBody, IconComponent:venusIcon(5150, "ClockIcon"), accent:count > 0}),
+            el(Group, {key:"opts", title:tr("Tracking")},
+                switchRow(Switch, "onlineTimeFriendsOnly", "Friends only", "Only track and show durations for your added friends."),
+                switchRow(Switch, "onlineTimeProfile", "Show on profiles", "Adds an online duration card beneath the note on profiles."),
+                switchRow(Switch, "onlineTimeShowStatus", "Track status changes", "Times Idle and Do Not Disturb separately from total online time.")),
+            on && visible.length && ui.TableRow ? el(Group, {key:"list", title:tr("Currently online")},
+                visible.map(item => {
+                    const extra = onlineTimeBreakdown(item.entry, now);
+                    const sub = extra ? onlineTimeLabel(item.entry, now) + " \u2022 " + extra : onlineTimeLabel(item.entry, now);
+                    return el(ui.TableRow, {
+                        key:item.uid,
+                        label:item.name,
+                        subLabel:sub,
+                        icon:el(RN.View, {style:{marginHorizontal:6}}, onlineTimeStatusGlyph(item.entry.status, 10, theme.bg))
+                    });
+                })) : null,
+            on && visibleRecent.length && ui.TableRow ? el(Group, {key:"offline", title:tr("Recently offline")},
+                visibleRecent.map(item => {
+                    const label = tr("Offline / Invisible \u00b7 {time} ago", {time:onlineTimeFmt(now - item.info.at)});
+                    const sub = item.info.sessionMs >= 60000
+                        ? label + " \u2022 " + tr("Was {status} for {time}", {status:onlineTimeStatusWord(item.info.lastStatus), time:onlineTimeFmt(item.info.sessionMs) + (item.info.exact ? "" : "+")})
+                        : label;
+                    return el(ui.TableRow, {
+                        key:"off:" + item.uid,
+                        label:item.name,
+                        subLabel:sub,
+                        icon:el(RN.View, {style:{marginHorizontal:6}}, onlineTimeStatusGlyph("offline", 10, theme.bg))
+                    });
+                })) : null,
+            footnote("onlineNote", "Discord doesn't send when someone came online or whether they're Invisible, so timers start when Discord sees them (\"+\" means already online) and Invisible appears as Offline / Invisible.")]);
     }
     // Laid out by when each part acts: joining (call volume, where calls play), the chimes Discord plays as people come
     // and go, and leaving (a goodbye sound for everyone). Each volume picker only shows once its part is on.
@@ -23384,7 +23726,12 @@
                 // (GuildRolesAndChannelsRow reads it by name); hook both.
                 exports = hookComponent(exports, hiddenInfo);
                 return hookExport(exports, "ChannelInfo", hiddenInfo);
-            case 14101: return features.reviewDB ? hookComponent(exports, reviewNote) : exports;
+            case 14101: {
+                let out = exports;
+                if (features.reviewDB) out = hookComponent(out, reviewNote);
+                if (features.onlineTime) out = hookComponent(out, onlineTimeNote);
+                return out;
+            }
             case 15048: return features.reviewDB ? hookExport(exports, "ContextMenuPopout", reviewMenu) : exports;
             case 14995: return features.reviewDB ? hookComponent(exports, reviewGuild) : exports;
             case 7098: return features.systemEmoji && exports && exports.default ? replaceValue(exports, "default", propsComponent(exports.default, systemEmojiProps)) : exports;
@@ -23436,7 +23783,7 @@
             case 16313: return features.rnnoise ? rnnoiseKrispSettingHook(exports) : exports;
             case 18456: return features.callSleep ? callSleepIdleHook(exports) : exports;
             case 1392:
-                if (exports && exports.default && (features.validUser || features.splitMessages || features.fixEmbeds || features.translate || features.userNotif || features.removedAlerts || features.accountSwitcher || features.appIcons || features.nitroThemes || features.messageHighlight || features.serverInfo || features.noDelete || features.reviewDB || features.platformIndicators || features.hiddenChannels || features.gestures || features.freeNitro || features.badges || features.bulkDelete || features.experiments || features.quietReplies || features.silentEdit || features.silentDelete || features.localEdit || features.callSleep))
+                if (exports && exports.default && (features.validUser || features.splitMessages || features.fixEmbeds || features.translate || features.userNotif || features.removedAlerts || features.accountSwitcher || features.appIcons || features.nitroThemes || features.messageHighlight || features.serverInfo || features.noDelete || features.reviewDB || features.platformIndicators || features.hiddenChannels || features.gestures || features.freeNitro || features.badges || features.bulkDelete || features.experiments || features.quietReplies || features.silentEdit || features.silentDelete || features.localEdit || features.callSleep || features.onlineTime))
                     userStore = exports.default;
                 if (features.noDelete || features.reviewDB || features.platformIndicators || features.hiddenChannels) restoreDeleted();
                 return exports;
@@ -23481,6 +23828,7 @@
                 if (features.experiments && exports && exports.default) experimentsInit(exports.default);
                 if (features.voiceOptions && exports && exports.default) voiceOptionsInit(exports.default);
                 if (features.callSleep && exports && exports.default) callSleepInit(exports.default);
+                if (features.onlineTime && exports && exports.default) onlineTimeInit(exports.default);
                 if ((features.messageHighlight || features.bulkDelete || features.localEdit) && exports && exports.default && !dispatcher)
                     dispatcher = exports.default.dispatch.bind(exports.default);
                 if ((features.noDelete || features.reviewDB || features.hiddenChannels) && id === 584) {

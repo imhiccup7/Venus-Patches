@@ -63,6 +63,7 @@ You can also import `patches-<version>.mpp` from [Releases](https://github.com/i
 | | Show timeout duration | Shows how long someone is timed out (based on ShowTimeoutDuration by Ven) |
 | | User and server reviews | Reviews from ReviewDB |
 | | User activity notifications | Notices and a log when chosen people change status, type or message |
+| | Online duration | Shows how long your friends spend in Online, Idle, Do Not Disturb, and Offline / Invisible while Discord is running (profile card + live list) |
 | | Account switcher | Switch between up to 50 accounts, with notifications from all of them |
 | | Listen along | Listen along to a friend's Spotify (needs Premium; by maayan080) |
 | | HypeSquad house | Join or leave a HypeSquad house |
