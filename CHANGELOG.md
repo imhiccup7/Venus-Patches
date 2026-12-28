@@ -1,3 +1,9 @@
+## [1.24.1](https://github.com/imhiccup7/Venus-Patches/compare/v1.24.0...v1.24.1) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* **Discord - Online duration:** Fixed the feature not appearing in Venus settings or running its hooks after patching
+
 ## [1.24.0](https://github.com/imhiccup7/Venus-Patches/compare/v1.23.0...v1.24.0) (2026-12-28)
 
 ### ✨ New Features

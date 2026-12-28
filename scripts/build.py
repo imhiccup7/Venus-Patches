@@ -648,10 +648,30 @@ def check_benches():
     print(f"::warning::Delete tests/bench/scratch/ before merging: {', '.join(scratch)}", flush=True)
 
 
+def check_features():
+    """Every runtime feature selected by a Kotlin patch must be emitted in runtimeAssets.finalize."""
+    import re
+    dp = (ROOT / "patches/src/main/kotlin/app/venus/patches/DiscordPatches.kt").read_text(encoding="utf-8")
+    m = re.search(r'"\{picker:.*?listOf\((.*?)\)', dp, re.S)
+    if not m:
+        raise SystemExit("DiscordPatches.kt: could not find runtimeAssets feature list")
+    emitted = set(re.findall(r'"([^"]+)"', m.group(1))) | {"picker", "voice", "copyBios", "favouriteAnything", "freeNitro"}
+    selected = {"picker", "voice", "copyBios", "favouriteAnything", "freeNitro"}
+    for path in sorted((ROOT / "patches/src/main/kotlin").rglob("*.kt")):
+        src = path.read_text(encoding="utf-8")
+        selected |= set(re.findall(r'bundledPlugin\(\s*"([^"]+)"', src))
+        selected |= set(re.findall(r'additionalSelections\s*\+=\s*"([^"]+)"', src))
+        selected |= set(re.findall(r'selectRuntimeFeature\(\s*"([^"]+)"', src))
+    missing = sorted(selected - emitted)
+    if missing:
+        raise SystemExit(f"DiscordPatches.kt: runtimeAssets.finalize omits selected features: {missing}")
+
+
 def build():
     # Morphe Manager draws CHANGELOG.md as sections; a malformed entry shows as one grey block.
     run(sys.executable, ROOT / "scripts/release_notes.py", "--check")
     check_benches()
+    check_features()
     tools()
     runtime = compact_runtime()
     libs = BUILD / "libs"
