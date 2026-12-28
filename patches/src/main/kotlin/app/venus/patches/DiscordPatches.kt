@@ -1664,3 +1664,10 @@ val rnnoiseSuppression = bytecodePatch(
         ).method)
     }
 }
+
+@Suppress("unused")
+val onlineDuration = bundledPlugin(
+    "onlineTime",
+    "Online duration",
+    "Shows how long your friends have been online or idle while Discord is running."
+)

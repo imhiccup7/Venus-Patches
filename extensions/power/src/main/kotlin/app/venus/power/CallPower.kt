@@ -1,5 +1,7 @@
 package app.venus.power
 
+import android.app.ActivityManager
+import android.app.ApplicationExitInfo
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -12,13 +14,19 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
 import com.facebook.react.bridge.Promise
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.lang.ref.WeakReference
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
- * Keeps voice calls alive when the phone sleeps and reports screen-off state to Venus JS.
+ * Keeps voice calls alive when the phone sleeps, reports screen-off state and last Android exit reason to Venus JS,
+ * and allows attaching/releasing locks mid-call when callSleep is toggled.
  *
  * Fixes two bugs in Discord 351.11's com.discord.foreground_service.utils.Wakelocks:
  * 1) wakeLockWifi is created but never acquired, letting Wi-Fi sleep and drop UDP voice packets.
@@ -38,14 +46,24 @@ object CallPower {
     private const val WIFI_TAG = "venus:call_wifi"
     private const val LEASE_MS = 60L * 60L * 1000L
     private const val RENEW_MS = 45L * 60L * 1000L
+    private const val MAX_EVENTS = 40
 
     private val lock = Any()
     private val mainHandler = Handler(Looper.getMainLooper())
+    private val eventRing = arrayOfNulls<String>(MAX_EVENTS)
+    private var eventCount = 0
+    private var eventPos = 0
 
     @Volatile
     private var appContext: Context? = null
     @Volatile
+    private var serviceContext: WeakReference<Context>? = null
+    @Volatile
+    private var serviceActive = false
+    @Volatile
     private var cachedOn = false
+    @Volatile
+    private var overrideUntilMs = 0L
     @Volatile
     private var lastCheckMs = 0L
     @Volatile
@@ -66,8 +84,10 @@ object CallPower {
             val action = intent?.action ?: return
             if (Intent.ACTION_SCREEN_OFF == action) {
                 screenOff = true
+                recordEvent("screen-off")
             } else if (Intent.ACTION_SCREEN_ON == action) {
                 screenOff = false
+                recordEvent("screen-on")
             }
         }
     }
@@ -89,8 +109,14 @@ object CallPower {
     fun onAcquire(context: Context?): Boolean {
         val ctx = context?.applicationContext ?: appContext ?: return false
         appContext = ctx
+        synchronized(lock) {
+            serviceActive = true
+            serviceContext = WeakReference(ctx)
+            true
+        }
         if (!refreshEnabled()) {
-            releaseInternal()
+            recordEvent("acquire-skipped-off")
+            releaseLocksOnly()
             return false
         }
         return acquireInternal(ctx)
@@ -99,10 +125,16 @@ object CallPower {
     /** Called at the start of Wakelocks.release(). Always releases Venus locks cleanly. */
     @JvmStatic
     fun onRelease() {
-        releaseInternal()
+        synchronized(lock) {
+            serviceActive = false
+            serviceContext = null
+            true
+        }
+        recordEvent("service-release")
+        releaseLocksOnly()
     }
 
-    /** Handled via FileModule.saveFileToGallery("venus-power-v1:...", "", "", promise). */
+    /** Handled via FileModule.saveFileToGallery("venus-power-v1:...", arg, "", promise). */
     @JvmStatic
     fun dispatch(command: String?, argument: String?, promise: Promise?): Boolean {
         if (command == null) return false
@@ -114,21 +146,20 @@ object CallPower {
         return try {
             val ctx = appContext
             if ("status" == action) {
-                val pm = ctx?.getSystemService(Context.POWER_SERVICE) as? PowerManager
-                val interactive = try { pm?.isInteractive ?: true } catch (_: Throwable) { true }
-                val ignoring = try {
-                    if (ctx != null && pm != null) pm.isIgnoringBatteryOptimizations(ctx.packageName) else false
-                } catch (_: Throwable) { false }
-                val isOff = if (callActive && receiverRegistered) screenOff else !interactive
-                val wakeHeld = try { wakeLock?.isHeld ?: false } catch (_: Throwable) { false }
-                val wifiHeld = try { wifiLock?.isHeld ?: false } catch (_: Throwable) { false }
-                val out = JSONObject()
-                out.put("screenOff", isOff || !interactive)
-                out.put("ignoringBattery", ignoring)
-                out.put("callActive", callActive)
-                out.put("wakeHeld", wakeHeld)
-                out.put("wifiHeld", wifiHeld)
-                promise.resolve(out.toString())
+                promise.resolve(statusJson(ctx).toString())
+            } else if ("sync" == action) {
+                val wantOn = "on" == argument
+                cachedOn = wantOn
+                overrideUntilMs = SystemClock.uptimeMillis() + 1500L
+                val svcCtx = serviceContext?.get() ?: ctx
+                if (wantOn && serviceActive && svcCtx != null && !callActive) {
+                    recordEvent("mid-call-attach")
+                    acquireInternal(svcCtx)
+                } else if (!wantOn && callActive) {
+                    recordEvent("mid-call-detach")
+                    releaseLocksOnly()
+                }
+                promise.resolve(statusJson(ctx).toString())
             } else if ("battery-settings" == action) {
                 if (ctx == null) {
                     promise.reject("unavailable", "Context unavailable")
@@ -148,7 +179,103 @@ object CallPower {
         }
     }
 
+    private fun statusJson(ctx: Context?): JSONObject {
+        val pm = ctx?.getSystemService(Context.POWER_SERVICE) as? PowerManager
+        val interactive = try { pm?.isInteractive ?: true } catch (_: Throwable) { true }
+        val ignoring = try {
+            if (ctx != null && pm != null) pm.isIgnoringBatteryOptimizations(ctx.packageName) else false
+        } catch (_: Throwable) { false }
+        val isOff = if (callActive && receiverRegistered) screenOff else !interactive
+        val wakeHeld = try { wakeLock?.isHeld ?: false } catch (_: Throwable) { false }
+        val wifiHeld = try { wifiLock?.isHeld ?: false } catch (_: Throwable) { false }
+        val out = JSONObject()
+        out.put("screenOff", isOff || !interactive)
+        out.put("ignoringBattery", ignoring)
+        out.put("callActive", callActive)
+        out.put("serviceActive", serviceActive)
+        out.put("wakeHeld", wakeHeld)
+        out.put("wifiHeld", wifiHeld)
+        val arr = JSONArray()
+        synchronized(lock) {
+            val start = if (eventCount < MAX_EVENTS) 0 else eventPos
+            var i = 0
+            while (i < eventCount) {
+                val entry = eventRing[(start + i) % MAX_EVENTS]
+                if (entry != null) arr.put(entry)
+                i++
+            }
+            true
+        }
+        out.put("events", arr)
+        if (ctx != null) {
+            val exitObj = lastExitJson(ctx)
+            if (exitObj != null) out.put("lastExit", exitObj)
+        }
+        return out
+    }
+
+    private fun lastExitJson(ctx: Context): JSONObject? {
+        if (Build.VERSION.SDK_INT < 30) return null
+        return try {
+            val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return null
+            val list = am.getHistoricalProcessExitReasons(ctx.packageName, 0, 5)
+            var i = 0
+            while (i < list.size) {
+                val info = list.get(i)
+                if (info.processName == ctx.packageName) {
+                    val obj = JSONObject()
+                    obj.put("reason", exitReasonName(info.reason))
+                    obj.put("status", info.status)
+                    obj.put("timestamp", info.timestamp)
+                    obj.put("when", stamp(info.timestamp))
+                    obj.put("importance", info.importance)
+                    obj.put("pssMb", info.pss / 1024L)
+                    obj.put("rssMb", info.rss / 1024L)
+                    val desc = info.description
+                    obj.put("description", if (desc != null) desc else "")
+                    return obj
+                }
+                i++
+            }
+            null
+        } catch (_: Throwable) { null }
+    }
+
+    private fun exitReasonName(reason: Int): String = when (reason) {
+        ApplicationExitInfo.REASON_ANR -> "ANR"
+        ApplicationExitInfo.REASON_CRASH -> "CRASH"
+        ApplicationExitInfo.REASON_CRASH_NATIVE -> "CRASH_NATIVE"
+        ApplicationExitInfo.REASON_DEPENDENCY_DIED -> "DEPENDENCY_DIED"
+        ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> "EXCESSIVE_RESOURCE_USAGE"
+        ApplicationExitInfo.REASON_EXIT_SELF -> "EXIT_SELF"
+        ApplicationExitInfo.REASON_FREEZER -> "FREEZER"
+        ApplicationExitInfo.REASON_INITIALIZATION_FAILURE -> "INITIALIZATION_FAILURE"
+        ApplicationExitInfo.REASON_LOW_MEMORY -> "LOW_MEMORY"
+        ApplicationExitInfo.REASON_OTHER -> "OTHER"
+        ApplicationExitInfo.REASON_PERMISSION_CHANGE -> "PERMISSION_CHANGE"
+        ApplicationExitInfo.REASON_SIGNALED -> "SIGNALED"
+        ApplicationExitInfo.REASON_USER_REQUESTED -> "USER_REQUESTED"
+        ApplicationExitInfo.REASON_USER_STOPPED -> "USER_STOPPED"
+        else -> "REASON_" + reason
+    }
+
+    private fun recordEvent(label: String) {
+        val line = stamp(System.currentTimeMillis()) + " " + label
+        synchronized(lock) {
+            eventRing[eventPos] = line
+            eventPos = (eventPos + 1) % MAX_EVENTS
+            if (eventCount < MAX_EVENTS) eventCount++
+            true
+        }
+    }
+
+    private fun stamp(ms: Long): String = try {
+        SimpleDateFormat("HH:mm:ss", Locale.US).format(Date(ms))
+    } catch (_: Throwable) { "" }
+
     private fun acquireInternal(ctx: Context): Boolean {
+        var wakeOk = false
+        var wifiOk = false
         synchronized(lock) {
             callActive = true
             try {
@@ -163,6 +290,7 @@ object CallPower {
                             wakeLock = wl
                         }
                         wl.acquire(LEASE_MS)
+                        wakeOk = try { wl.isHeld } catch (_: Throwable) { false }
                     }
                 }
             } catch (_: Throwable) { }
@@ -177,41 +305,56 @@ object CallPower {
                         wifiLock = wifi
                     }
                     if (!wifi.isHeld) wifi.acquire()
+                    wifiOk = try { wifi.isHeld } catch (_: Throwable) { false }
                 }
             } catch (_: Throwable) { }
             registerScreenReceiver(ctx)
             mainHandler.removeCallbacks(renewTask)
             mainHandler.postDelayed(renewTask, RENEW_MS)
-            return true
+            true
         }
+        recordEvent("acquire wake=" + wakeOk + " wifi=" + wifiOk)
+        return true
     }
 
     private fun renewWakeLock(): Boolean {
+        var wakeOk = false
+        var wifiOk = false
+        val stopped: Boolean
         synchronized(lock) {
             if (!callActive) return false
             if (!refreshEnabled()) {
                 releaseInternalLocked()
-                return false
+                stopped = true
+            } else {
+                stopped = false
+                try {
+                    val wl = wakeLock
+                    if (wl != null) {
+                        wl.acquire(LEASE_MS)
+                        wakeOk = try { wl.isHeld } catch (_: Throwable) { false }
+                    }
+                } catch (_: Throwable) { }
+                try {
+                    val wifi = wifiLock
+                    if (wifi != null && !wifi.isHeld) wifi.acquire()
+                    wifiOk = try { wifi?.isHeld ?: false } catch (_: Throwable) { false }
+                } catch (_: Throwable) { }
+                mainHandler.removeCallbacks(renewTask)
+                mainHandler.postDelayed(renewTask, RENEW_MS)
             }
-            try {
-                val wl = wakeLock
-                if (wl != null) wl.acquire(LEASE_MS)
-            } catch (_: Throwable) { }
-            try {
-                val wifi = wifiLock
-                if (wifi != null && !wifi.isHeld) wifi.acquire()
-            } catch (_: Throwable) { }
-            mainHandler.removeCallbacks(renewTask)
-            mainHandler.postDelayed(renewTask, RENEW_MS)
-            return true
+            true
         }
+        if (stopped) recordEvent("renew-stopped-off") else recordEvent("renew wake=" + wakeOk + " wifi=" + wifiOk)
+        return !stopped
     }
 
-    private fun releaseInternal(): Boolean {
+    private fun releaseLocksOnly(): Boolean {
         synchronized(lock) {
             releaseInternalLocked()
-            return true
+            true
         }
+        return true
     }
 
     private fun releaseInternalLocked() {
@@ -257,9 +400,11 @@ object CallPower {
     /** Reads callSleep from venus-patches.json with mtime + length + 500 ms caching. */
     private fun refreshEnabled(): Boolean {
         val now = SystemClock.uptimeMillis()
+        if (now < overrideUntilMs) return cachedOn
         if (now - lastCheckMs < 500L) return cachedOn
         synchronized(lock) {
             val now2 = SystemClock.uptimeMillis()
+            if (now2 < overrideUntilMs) return cachedOn
             if (now2 - lastCheckMs < 500L) return cachedOn
             return try {
                 val context = appContext

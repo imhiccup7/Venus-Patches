@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-27T02:39:57",
-  "description": "### \u2728 New Features\n\n* **Discord:** Add `Keep calls alive & low power` patch: fixes sleeping Wi-Fi and wake lock bugs, prevents 3-minute alone disconnects and pauses video decoding\n* **Discord - Keep Bluetooth audio clear in calls:** Add `Change Audio Input` microphone selector (`Auto`, `Phone`, `Wired / USB`, `Bluetooth`) in voice controls and settings\n\n### \ud83d\udc1b Bug Fixes\n\n* **Discord - Keep Bluetooth audio clear in calls:** Fixed reporting Phone instead of connected Bluetooth headphones in `Change Audio Output` while keeping high-quality audio\n\n### \ud83d\udd27 Improvements\n\n* **Discord - RNNoise noise suppression:** Replace Krisp with RNNoise, Standard and None in Discord's Noise Suppression menu and skip silent zero frames\n* **Discord:** Remove `Force Krisp fullband noise cancellation` patch because patched APKs cannot fetch Play Asset Delivery models\n",
-  "download_url": "https://github.com/imhiccup7/Venus-Patches/releases/download/v1.23.0/patches-1.23.0.mpp",
-  "page_url": "https://github.com/imhiccup7/Venus-Patches/releases/tag/v1.23.0",
+  "created_at": "2026-12-28T05:22:26",
+  "description": "### \u2728 New Features\n\n* **Discord:** Add `Online duration` patch: tracks how long friends (or all users Discord sends) have been online or idle while Discord is running, with a profile card and live list\n\n### \ud83d\udc1b Bug Fixes\n\n* **Discord - Keep calls alive & low power:** Fixed turning the switch on mid-call not attaching wake and Wi-Fi locks until rejoining the call\n\n### \ud83d\udd27 Improvements\n\n* **Discord - Troubleshooting:** Include Android 11+ recent process exit reasons (low memory, freezer, battery/OEM kills, crashes and ANRs) in exported logs\n* **Discord - Keep calls alive & low power:** Show last Android process exit reason and recent lock/screen event log on the Call sleep mode page\n",
+  "download_url": "https://github.com/imhiccup7/Venus-Patches/releases/download/v1.24.0/patches-1.24.0.mpp",
+  "page_url": "https://github.com/imhiccup7/Venus-Patches/releases/tag/v1.24.0",
   "signature_download_url": "",
-  "version": "1.23.0"
+  "version": "1.24.0"
 }

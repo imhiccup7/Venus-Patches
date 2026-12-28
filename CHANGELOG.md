@@ -1,3 +1,18 @@
+## [1.24.0](https://github.com/imhiccup7/Venus-Patches/compare/v1.23.0...v1.24.0) (2026-12-28)
+
+### ✨ New Features
+
+* **Discord:** Add `Online duration` patch: tracks how long friends (or all users Discord sends) have been online or idle while Discord is running, with a profile card and live list
+
+### 🐛 Bug Fixes
+
+* **Discord - Keep calls alive & low power:** Fixed turning the switch on mid-call not attaching wake and Wi-Fi locks until rejoining the call
+
+### 🔧 Improvements
+
+* **Discord - Troubleshooting:** Include Android 11+ recent process exit reasons (low memory, freezer, battery/OEM kills, crashes and ANRs) in exported logs
+* **Discord - Keep calls alive & low power:** Show last Android process exit reason and recent lock/screen event log on the Call sleep mode page
+
 ## [1.23.0](https://github.com/imhiccup7/Venus-Patches/compare/v1.22.0...v1.23.0) (2026-12-27)
 
 ### ✨ New Features
