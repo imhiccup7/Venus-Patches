@@ -2,7 +2,7 @@
 
 ### ✨ New Features
 
-* **Discord:** Add `Online duration` patch: tracks how long friends (or all users Discord sends) have been online or idle while Discord is running, with a profile card and live list
+* **Discord:** Add `Online duration` patch: tracks how long friends (or all users Discord sends) spend in Online, Idle, Do Not Disturb, and Offline / Invisible while Discord is running, with per-mode totals, matching status icons, profile cards, and a live list
 
 ### 🐛 Bug Fixes
 

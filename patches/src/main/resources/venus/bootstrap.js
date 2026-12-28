@@ -718,6 +718,7 @@
         if (features.callSleep && key === "callSleep") later(() => powerCall("sync", value ? "on" : "off").then(applyCallPowerStatus).catch(() => {}), 0);
         if (features.callSleep && featureFor(key) === "callSleep") later(() => callSleepSync("setting"), 0);
         if (features.onlineTime && key === "onlineTime" && value) later(onlineTimeSeed, 0);
+        if (features.onlineTime && key === "onlineTimeFriendsOnly") later(() => { if (value) onlineTimePrune(); else onlineTimeSeed(); }, 0);
         if (features.noHandsfree && key === "noHandsfree") later(audioRefreshStatus, 50);
         if (features.bulkDelete && (key === "bulkDeleteIncludeCached" || key === "noDelete") && bulkDelete.active) { bulkDeletePruneKept(); bulkDeleteRedrawAll(); }
         if (features.experiments && key === "experiments") { if (value) experimentsEnable(); else if (experiments.unlocked && !backup.restoring) later(experimentsAskReopen, 0); }
@@ -3769,10 +3770,13 @@
         return el(React.Fragment, null, row, el(VenusAudioInputButton, {key:"venus-audio-input"}));
     }
     // Online duration (onlineTime): observes Discord's own PRESENCE_UPDATES / CONNECTION_OPEN events (no polling, no network)
-    // and records how long users (friends by default) have been online/idle/dnd while Discord is running.
-    const ONLINE_MAX_SEEN = 500;
+    // and records how long tracked users (friends by default) spend in Online, Idle, Do Not Disturb, and Offline / Invisible.
+    const ONLINE_MAX_USERS = 1000, ONLINE_MAX_SEEN = 500;
     const onlineTracker = {initialized:false, users:new Map(), lastSeen:new Map(), listeners:new Set()};
-    function onlineTimeEmit() { onlineTracker.listeners.forEach(fn => { try { fn(); } catch (_) {} }); }
+    function onlineTimeEmit() {
+        if (!onlineTracker.listeners.size) return;
+        onlineTracker.listeners.forEach(fn => { try { fn(); } catch (_) {} });
+    }
     function onlineTimeNormStatus(raw) {
         if (raw === "online" || raw === "idle" || raw === "dnd") return raw;
         return "offline";
@@ -3791,45 +3795,77 @@
         } catch (_) {}
         return false;
     }
+    function onlineTimePrune() {
+        let changed = false;
+        onlineTracker.users.forEach((_, uid) => {
+            if (!onlineTimeIsTracked(uid)) { onlineTracker.users.delete(uid); changed = true; }
+        });
+        onlineTracker.lastSeen.forEach((_, uid) => {
+            if (!onlineTimeIsTracked(uid)) { onlineTracker.lastSeen.delete(uid); changed = true; }
+        });
+        if (changed) onlineTimeEmit();
+    }
     function onlineTimeRecord(userId, rawStatus, exact) {
-        if (typeof userId !== "string" || !userId) return;
+        if (!onlineTimeIsTracked(userId)) return false;
         const next = onlineTimeNormStatus(rawStatus);
         const now = Date.now();
         const prev = onlineTracker.users.get(userId);
         if (next === "offline") {
-            if (prev) {
-                onlineTracker.users.delete(userId);
-                onlineTracker.lastSeen.set(userId, now);
-                if (onlineTracker.lastSeen.size > ONLINE_MAX_SEEN) {
-                    const oldest = onlineTracker.lastSeen.keys().next().value;
-                    if (oldest !== undefined) onlineTracker.lastSeen.delete(oldest);
-                }
+            if (!prev) return false;
+            onlineTracker.users.delete(userId);
+            onlineTracker.lastSeen.set(userId, {at:now, lastStatus:prev.status, sessionMs:Math.max(0, now - prev.sessionSince), exact:prev.exact});
+            if (onlineTracker.lastSeen.size > ONLINE_MAX_SEEN) {
+                const oldest = onlineTracker.lastSeen.keys().next().value;
+                if (oldest !== undefined) onlineTracker.lastSeen.delete(oldest);
             }
-            return;
+            return true;
         }
         if (!prev) {
-            onlineTracker.users.set(userId, {sessionSince:now, statusSince:now, status:next, exact:!!exact, statusExact:!!exact});
+            if (!settings.onlineTimeFriendsOnly && onlineTracker.users.size >= ONLINE_MAX_USERS) {
+                const oldest = onlineTracker.users.keys().next().value;
+                if (oldest !== undefined) onlineTracker.users.delete(oldest);
+            }
+            onlineTracker.users.set(userId, {sessionSince:now, statusSince:now, status:next, exact:!!exact, statusExact:!!exact, totals:{online:0, idle:0, dnd:0}});
             onlineTracker.lastSeen.delete(userId);
-        } else if (prev.status !== next) {
+            return true;
+        }
+        if (prev.status !== next) {
+            const elapsed = Math.max(0, now - prev.statusSince);
+            if (prev.totals && typeof prev.totals[prev.status] === "number") prev.totals[prev.status] += elapsed;
             prev.status = next;
             prev.statusSince = now;
             prev.statusExact = true;
+            return true;
         }
+        return false;
     }
     function onlineTimeSeed() {
+        let changed = false;
         try {
             const pres = inspectedExport(5207, "default");
             const rel = inspectedExport(4855, "default");
-            if (!pres || typeof pres.getStatus !== "function") return;
-            const ids = rel && typeof rel.getFriendIDs === "function" ? rel.getFriendIDs() : [];
-            if (Array.isArray(ids)) {
-                for (let i = 0; i < ids.length; i++) {
-                    const id = ids[i];
-                    if (typeof id === "string") onlineTimeRecord(id, pres.getStatus(id), false);
+            if (!pres || typeof pres.getStatus !== "function") return false;
+            if (settings.onlineTimeFriendsOnly) {
+                const ids = rel && typeof rel.getFriendIDs === "function" ? rel.getFriendIDs() : [];
+                if (Array.isArray(ids)) {
+                    for (let i = 0; i < ids.length; i++) {
+                        const id = ids[i];
+                        if (typeof id === "string" && onlineTimeRecord(id, pres.getStatus(id), false)) changed = true;
+                    }
+                }
+            } else {
+                const uStore = userStore || inspectedExport(1392, "default");
+                const users = uStore && typeof uStore.getUsers === "function" ? uStore.getUsers() : null;
+                if (users && typeof users === "object") {
+                    const keys = Object.keys(users);
+                    for (let i = 0; i < keys.length && onlineTracker.users.size < ONLINE_MAX_USERS; i++) {
+                        if (onlineTimeRecord(keys[i], pres.getStatus(keys[i]), false)) changed = true;
+                    }
                 }
             }
-            onlineTimeEmit();
+            if (changed) onlineTimeEmit();
         } catch (_) {}
+        return changed;
     }
     function onlineTimeEvent(ev) {
         if (!ev || !enabled("onlineTime")) return;
@@ -3841,27 +3877,27 @@
             return;
         }
         if (t === "CONNECTION_OPEN" || t === "CONNECTION_OPEN_SUPPLEMENTAL" || t === "PRESENCES_REPLACE") {
-            onlineTimeSeed();
+            let changed = onlineTimeSeed();
             if (Array.isArray(ev.presences)) {
                 for (let i = 0; i < ev.presences.length; i++) {
                     const p = ev.presences[i];
-                    if (p && p.user && typeof p.user.id === "string") onlineTimeRecord(p.user.id, p.status, false);
+                    if (p && p.user && typeof p.user.id === "string" && onlineTimeRecord(p.user.id, p.status, false)) changed = true;
                 }
             }
-            onlineTimeEmit();
+            if (changed) onlineTimeEmit();
             return;
         }
         if (t === "PRESENCE_UPDATES" && Array.isArray(ev.updates)) {
+            let changed = false;
             for (let i = 0; i < ev.updates.length; i++) {
                 const u = ev.updates[i];
-                if (u && u.user && typeof u.user.id === "string") onlineTimeRecord(u.user.id, u.status, true);
+                if (u && u.user && typeof u.user.id === "string" && onlineTimeRecord(u.user.id, u.status, true)) changed = true;
             }
-            onlineTimeEmit();
+            if (changed) onlineTimeEmit();
             return;
         }
         if (t === "PRESENCE_UPDATE" && ev.user && typeof ev.user.id === "string") {
-            onlineTimeRecord(ev.user.id, ev.status, true);
-            onlineTimeEmit();
+            if (onlineTimeRecord(ev.user.id, ev.status, true)) onlineTimeEmit();
         }
     }
     function onlineTimeInit(disp) {
@@ -3885,6 +3921,7 @@
     function onlineTimeStatusWord(status) {
         if (status === "idle") return tr("Idle");
         if (status === "dnd") return tr("Do Not Disturb");
+        if (status === "offline") return tr("Offline / Invisible");
         return tr("Online");
     }
     function onlineTimeLabel(entry, now) {
@@ -3892,11 +3929,39 @@
         const since = useStatus ? entry.statusSince : entry.sessionSince;
         const exact = useStatus ? entry.statusExact : entry.exact;
         const dur = onlineTimeFmt(now - since) + (exact ? "" : "+");
-        const base = (useStatus ? onlineTimeStatusWord(entry.status) : tr("Online")) + " \u00b7 " + dur;
-        if (useStatus && entry.status !== "online" && entry.sessionSince < entry.statusSince - 60000) {
-            return base + " (" + tr("online {time}", {time:onlineTimeFmt(now - entry.sessionSince) + (entry.exact ? "" : "+")}) + ")";
+        return (useStatus ? onlineTimeStatusWord(entry.status) : tr("Online")) + " \u00b7 " + dur;
+    }
+    function onlineTimeBreakdown(entry, now) {
+        if (!settings.onlineTimeShowStatus || !entry || !entry.totals) return null;
+        const totals = {
+            online:entry.totals.online + (entry.status === "online" ? Math.max(0, now - entry.statusSince) : 0),
+            idle:entry.totals.idle + (entry.status === "idle" ? Math.max(0, now - entry.statusSince) : 0),
+            dnd:entry.totals.dnd + (entry.status === "dnd" ? Math.max(0, now - entry.statusSince) : 0)
+        };
+        const parts = [];
+        const modes = ["online", "idle", "dnd"];
+        for (let i = 0; i < modes.length; i++) {
+            const m = modes[i];
+            if (totals[m] >= 60000) parts.push(onlineTimeStatusWord(m) + " " + onlineTimeFmt(totals[m]));
         }
-        return base;
+        return parts.length > 1 ? parts.join(" \u00b7 ") : null;
+    }
+    function onlineTimeStatusGlyph(status, size, bgColor) {
+        const s = size || 10;
+        const color = STATUS_HEX[status] || STATUS_HEX.offline || "#80848e";
+        if (status === "offline" || status === "invisible") {
+            return el(RN.View, {style:{width:s, height:s, borderRadius:s / 2, borderWidth:2, borderColor:color, backgroundColor:"transparent"}});
+        }
+        if (status === "idle") {
+            const cut = Math.round(s * 0.65);
+            return el(RN.View, {style:{width:s, height:s, borderRadius:s / 2, backgroundColor:color, overflow:"hidden"}},
+                el(RN.View, {style:{position:"absolute", width:cut, height:cut, borderRadius:cut / 2, top:-1, left:-1, backgroundColor:bgColor || "#2b2d31"}}));
+        }
+        if (status === "dnd") {
+            return el(RN.View, {style:{width:s, height:s, borderRadius:s / 2, backgroundColor:color, alignItems:"center", justifyContent:"center"}},
+                el(RN.View, {style:{width:Math.max(4, Math.round(s * 0.58)), height:Math.max(2, Math.round(s * 0.2)), borderRadius:1, backgroundColor:bgColor || "#2b2d31"}}));
+        }
+        return el(RN.View, {style:{width:s, height:s, borderRadius:s / 2, backgroundColor:color}});
     }
     function OnlineTimeCard(props) {
         useSettings("onlineTime");
@@ -3912,8 +3977,8 @@
         }, []);
         const userId = props && props.userId;
         const s = useThemed("onlineCard", c => ({
-            card:{flexDirection:"row", alignItems:"center", gap:10, backgroundColor:c.CARD_BACKGROUND_DEFAULT || "#2b2d31", borderRadius:14, paddingHorizontal:14, paddingVertical:10, marginHorizontal:16, marginTop:8},
-            dot:{width:9, height:9, borderRadius:5}
+            bg:c.CARD_BACKGROUND_DEFAULT || "#2b2d31",
+            card:{flexDirection:"row", alignItems:"center", gap:10, backgroundColor:c.CARD_BACKGROUND_DEFAULT || "#2b2d31", borderRadius:14, paddingHorizontal:14, paddingVertical:10, marginHorizontal:16, marginTop:8}
         }));
         if (!React || !RN || !enabled("onlineTime") || !settings.onlineTimeProfile || !onlineTimeIsTracked(userId)) return null;
         const entry = onlineTracker.users.get(userId);
@@ -3921,12 +3986,20 @@
         if (!entry && !lastOff) return null;
         const now = Date.now();
         const Text = inspectedExport(5187, "Text");
-        const dotColor = entry ? (STATUS_HEX[entry.status] || STATUS_HEX.online) : (STATUS_HEX.offline || "#80848e");
-        const label = entry ? onlineTimeLabel(entry, now) : tr("Last seen {time} ago", {time:onlineTimeFmt(now - lastOff)});
+        const glyph = onlineTimeStatusGlyph(entry ? entry.status : "offline", 10, s.bg);
+        const label = entry ? onlineTimeLabel(entry, now) : tr("Offline / Invisible \u00b7 {time} ago", {time:onlineTimeFmt(now - lastOff.at)});
+        const sub = entry
+            ? onlineTimeBreakdown(entry, now)
+            : lastOff.sessionMs >= 60000
+                ? tr("Was {status} for {time}", {status:onlineTimeStatusWord(lastOff.lastStatus), time:onlineTimeFmt(lastOff.sessionMs) + (lastOff.exact ? "" : "+")})
+                : null;
         return el(RN.View, {key:"venus-online-time", style:s.card},
-            el(RN.View, {style:[s.dot, {backgroundColor:dotColor}]}),
-            Text ? el(Text, {variant:"text-sm/semibold", color:"text-default"}, label)
-                : el(RN.Text, {style:{color:"#f2f3f5", fontSize:13, fontWeight:"600"}}, label));
+            glyph,
+            el(RN.View, {style:{flex:1, gap:1}},
+                Text ? el(Text, {variant:"text-sm/semibold", color:"text-default"}, label)
+                    : el(RN.Text, {style:{color:"#f2f3f5", fontSize:13, fontWeight:"600"}}, label),
+                sub ? (Text ? el(Text, {variant:"text-xs/normal", color:"text-muted"}, sub)
+                    : el(RN.Text, {style:{color:"#949ba4", fontSize:11}}, sub)) : null));
     }
     function onlineTimeNote(orig, self, args) {
         const tree = orig.apply(self, args), userId = args[0] && args[0].userId;
@@ -8769,24 +8842,32 @@
             };
         }, []);
         const ui = reviewUI();
+        const theme = useThemed("onlineRowBg", c => ({bg:c.CARD_BACKGROUND_DEFAULT || "#2b2d31"}));
         if (!React || !RN) return null;
         const on = enabled("onlineTime"), Group = ui.TableRowGroup || RN.View, Switch = ui.TableSwitchRow;
         const now = Date.now();
         const uStore = userStore || inspectedExport(1392, "default");
-        const rows = [];
+        const userName = uid => {
+            try {
+                const u = uStore && typeof uStore.getUser === "function" ? uStore.getUser(uid) : null;
+                if (u) return u.globalName || u.global_name || u.username || uid;
+            } catch (_) {}
+            return uid;
+        };
+        const rows = [], recent = [];
         if (on) {
             onlineTracker.users.forEach((entry, uid) => {
                 if (!onlineTimeIsTracked(uid)) return;
-                let name = uid;
-                try {
-                    const u = uStore && typeof uStore.getUser === "function" ? uStore.getUser(uid) : null;
-                    if (u) name = u.globalName || u.global_name || u.username || uid;
-                } catch (_) {}
-                rows.push({uid, name, entry, dur:now - entry.sessionSince});
+                rows.push({uid, name:userName(uid), entry, dur:now - entry.sessionSince});
             });
             rows.sort((a, b) => b.dur - a.dur);
+            onlineTracker.lastSeen.forEach((info, uid) => {
+                if (!onlineTimeIsTracked(uid)) return;
+                recent.push({uid, name:userName(uid), info});
+            });
+            recent.sort((a, b) => b.info.at - a.info.at);
         }
-        const visible = rows.slice(0, 25);
+        const visible = rows.slice(0, 25), visibleRecent = recent.slice(0, 10);
         const count = rows.length;
         const statusTitle = pl(count, "{n} person online", "{n} people online");
         const statusBody = settings.onlineTimeFriendsOnly
@@ -8800,13 +8881,30 @@
                 switchRow(Switch, "onlineTimeProfile", "Show on profiles", "Adds an online duration card beneath the note on profiles."),
                 switchRow(Switch, "onlineTimeShowStatus", "Track status changes", "Times Idle and Do Not Disturb separately from total online time.")),
             on && visible.length && ui.TableRow ? el(Group, {key:"list", title:tr("Currently online")},
-                visible.map(item => el(ui.TableRow, {
-                    key:item.uid,
-                    label:item.name,
-                    subLabel:onlineTimeLabel(item.entry, now),
-                    icon:el(RN.View, {style:{width:10, height:10, borderRadius:5, backgroundColor:STATUS_HEX[item.entry.status] || STATUS_HEX.online, marginHorizontal:6}})
-                }))) : null,
-            footnote("onlineNote", "Discord doesn't send when someone came online, so timers start when Discord sees them. A \"+\" means they were already online when tracking started.")]);
+                visible.map(item => {
+                    const extra = onlineTimeBreakdown(item.entry, now);
+                    const sub = extra ? onlineTimeLabel(item.entry, now) + " \u2022 " + extra : onlineTimeLabel(item.entry, now);
+                    return el(ui.TableRow, {
+                        key:item.uid,
+                        label:item.name,
+                        subLabel:sub,
+                        icon:el(RN.View, {style:{marginHorizontal:6}}, onlineTimeStatusGlyph(item.entry.status, 10, theme.bg))
+                    });
+                })) : null,
+            on && visibleRecent.length && ui.TableRow ? el(Group, {key:"offline", title:tr("Recently offline")},
+                visibleRecent.map(item => {
+                    const label = tr("Offline / Invisible \u00b7 {time} ago", {time:onlineTimeFmt(now - item.info.at)});
+                    const sub = item.info.sessionMs >= 60000
+                        ? label + " \u2022 " + tr("Was {status} for {time}", {status:onlineTimeStatusWord(item.info.lastStatus), time:onlineTimeFmt(item.info.sessionMs) + (item.info.exact ? "" : "+")})
+                        : label;
+                    return el(ui.TableRow, {
+                        key:"off:" + item.uid,
+                        label:item.name,
+                        subLabel:sub,
+                        icon:el(RN.View, {style:{marginHorizontal:6}}, onlineTimeStatusGlyph("offline", 10, theme.bg))
+                    });
+                })) : null,
+            footnote("onlineNote", "Discord doesn't send when someone came online or whether they're Invisible, so timers start when Discord sees them (\"+\" means already online) and Invisible appears as Offline / Invisible.")]);
     }
     // Laid out by when each part acts: joining (call volume, where calls play), the chimes Discord plays as people come
     // and go, and leaving (a goodbye sound for everyone). Each volume picker only shows once its part is on.
