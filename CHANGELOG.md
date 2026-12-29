@@ -1,3 +1,14 @@
+## [1.24.2](https://github.com/imhiccup7/Venus-Patches/compare/v1.24.1...v1.24.2) (2026-12-29)
+
+### 🔧 Improvements
+
+* **Discord - Keep calls alive & low power:** Add a Wi-Fi lock toggle, pause incoming video started mid-sleep, log power bridge errors, and warn on Motorola BatteryCare kills
+
+### ⚡ Performance Improvements
+
+* **Discord - RNNoise noise suppression:** Cache AudioRecord format, sample rate, and channel count instead of querying them on every 10 ms frame
+* **Discord - Troubleshooting:** Slow background debug log disk writes to once a minute and quiet repeated call loss-rate and ping actions
+
 ## [1.24.1](https://github.com/imhiccup7/Venus-Patches/compare/v1.24.0...v1.24.1) (2026-12-28)
 
 ### 🐛 Bug Fixes

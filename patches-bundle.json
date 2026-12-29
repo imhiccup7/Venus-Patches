@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-28T06:21:42",
-  "description": "### \ud83d\udc1b Bug Fixes\n\n* **Discord - Online duration:** Fixed the feature not appearing in Venus settings or running its hooks after patching\n",
-  "download_url": "https://github.com/imhiccup7/Venus-Patches/releases/download/v1.24.1/patches-1.24.1.mpp",
-  "page_url": "https://github.com/imhiccup7/Venus-Patches/releases/tag/v1.24.1",
+  "created_at": "2026-12-29T05:25:16",
+  "description": "### \ud83d\udd27 Improvements\n\n* **Discord - Keep calls alive & low power:** Add a Wi-Fi lock toggle, pause incoming video started mid-sleep, log power bridge errors, and warn on Motorola BatteryCare kills\n\n### \u26a1 Performance Improvements\n\n* **Discord - RNNoise noise suppression:** Cache AudioRecord format, sample rate, and channel count instead of querying them on every 10 ms frame\n* **Discord - Troubleshooting:** Slow background debug log disk writes to once a minute and quiet repeated call loss-rate and ping actions\n",
+  "download_url": "https://github.com/imhiccup7/Venus-Patches/releases/download/v1.24.2/patches-1.24.2.mpp",
+  "page_url": "https://github.com/imhiccup7/Venus-Patches/releases/tag/v1.24.2",
   "signature_download_url": "",
-  "version": "1.24.1"
+  "version": "1.24.2"
 }

@@ -55,6 +55,14 @@ object Rnnoise {
     private var audioRecordField: Field? = null
     @Volatile
     private var micMuteField: Field? = null
+    @Volatile
+    private var cachedRecordRef: java.lang.ref.WeakReference<AudioRecord>? = null
+    @Volatile
+    private var cachedFormat = 0
+    @Volatile
+    private var cachedRate = 0
+    @Volatile
+    private var cachedChannels = 0
 
     @JvmStatic
     private external fun nativeProcess(
@@ -95,11 +103,17 @@ object Rnnoise {
             val mute = micMuteField?.getBoolean(recordObj) ?: false
             if (mute) return
             val record = audioRecordField?.get(recordObj) as? AudioRecord ?: return
-            if (record.audioFormat != AudioFormat.ENCODING_PCM_16BIT) return
+            if (cachedRecordRef?.get() !== record) {
+                cachedFormat = record.audioFormat
+                cachedRate = record.sampleRate
+                cachedChannels = record.channelCount
+                cachedRecordRef = java.lang.ref.WeakReference(record)
+            }
+            if (cachedFormat != AudioFormat.ENCODING_PCM_16BIT) return
             val buffer = byteBufferField?.get(recordObj) as? ByteBuffer ?: return
             if (!buffer.isDirect) return
             if (isAllZero(buffer, bytesRead)) return
-            nativeProcess(buffer, bytesRead, record.sampleRate, record.channelCount, cachedMix, cachedVad)
+            nativeProcess(buffer, bytesRead, cachedRate, cachedChannels, cachedMix, cachedVad)
         } catch (_: Throwable) {
             // Never disrupt a live voice call if an unexpected buffer or OEM AudioRecord quirk occurs.
         }

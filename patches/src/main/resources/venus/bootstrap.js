@@ -81,7 +81,7 @@
     if (features.experiments) selectModules([584, 1392, 1403]);
     if (features.hideAnything) selectModules([14015, 15735, 15736, 9419, 10331, 16133, 16225, 12892, 12897, 12901, 12908, 12909, 13780, 14204, 15590, 17157, 15046, 8805, 9052, 10858, 12942, 14988, 14994, 14925, 14998, 11678, 11679, 14197, 10939, 7158, 14182, 14101, 17156, 17263, 13151, 12000, 10838, 17949, 16773, 17265, 17881, 17869, 11164, 9978, 13759, 12696, 10650, 13769, 8494, 9873]);
     if (features.voiceOptions) { targetModules[584] = 1; targetModules[11372] = 1; targetModules[6145] = 1; }
-    const revision = "1.24.1";
+    const revision = "1.24.2";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "351.11";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.
@@ -102,7 +102,7 @@
         accountSwitcher:false, accountSwitcherYouBar:true, accountSwitcherShare:false, accountSwitcherNotify:true, appIcons:false, nitroThemes:false, customThemes:false, customThemesBackground:true, materialYou:false, materialYouColor:"wallpaper", materialYouTint:"balanced",
         iconPacks:false, iconPacksTheme:true,
         messageHighlight:false, messageHighlightThickness:2, messageHighlightBrightness:50, messageHighlightPingColor:"default", serverInfo:false, serverInfoFriends:true, serverEdit:false,
-        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, micInput:"auto", rnnoise:false, rnnoiseMix:100, rnnoiseVad:0, callSleep:false, callSleepMode:"sleep", callSleepNoIdle:true, callSleepPauseVideo:true, callSleepPauseCamera:false, onlineTime:false, onlineTimeFriendsOnly:true, onlineTimeProfile:true, onlineTimeShowStatus:true, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, language:"auto", hiddenFeatures:"",
+        fixEmbeds:false, fixEmbedsSites:"", fixEmbedsOptions:"", tenorGifs:false, tenorGifsSource:"both", hideBlocked:false, hideBlockedBlocked:true, hideBlockedIgnored:true, hideBlockedReplies:false, hideBlockedCloseDms:false, bulkDelete:false, bulkDeleteConfirm:true, bulkDeleteIncludeCached:true, experiments:false, noHandsfree:false, micInput:"auto", rnnoise:false, rnnoiseMix:100, rnnoiseVad:0, callSleep:false, callSleepMode:"sleep", callSleepWifiLock:true, callSleepNoIdle:true, callSleepPauseVideo:true, callSleepPauseCamera:false, onlineTime:false, onlineTimeFriendsOnly:true, onlineTimeProfile:true, onlineTimeShowStatus:true, voiceOptions:false, voiceOptionsVolume:false, voiceOptionsVolumeLevel:50, voiceOptionsOutput:"default", voiceOptionsJoinSound:true, voiceOptionsLeaveSound:true, voiceOptionsSoundVolume:100, voiceOptionsExit:false, voiceOptionsExitSound:"", cleanChannels:false, cleanChannelsEmoji:true, cleanChannelsSymbols:true, cleanChannelsFonts:true, cleanChannelsSpaces:false, anonFiles:false, staffTag:false, staffTagOwner:true, staffTagAdmin:true, staffTagManager:true, staffTagMod:true, staffTagCrown:true, removedAlerts:false, removedAlertsFriends:true, removedAlertsServers:true, removedAlertsClosed:true, removedAlertsPush:false, fullImages:false, fullImagesChat:true, fullImagesViewer:true, fullImagesGifs:false, fullImagesAvatars:true, alwaysTrust:false, alwaysTrustLinks:true, alwaysTrustFiles:true, noConfirmPin:false, clickableMentions:false, expandBar:false, expandBarSending:true, expandBarChats:true, silentLeave:false, silentEdit:false, silentEditNotice:true, silentDelete:false, localEdit:false, localEditMark:true, guildLurk:false, guildLurkIds:"", quietReplies:false, viewRaw:false, viewRawMessages:true, viewRawChannels:true, viewRawServers:true, viewRawPeople:true, viewRawRoles:true, viewRawHideContact:true, viewRawWrap:true, timeoutDuration:false, dndBanners:false, voiceDownload:false, cloneExpressions:false, listenAlong:false, listenAlongOffset:0, backgroundMedia:false, backgroundMediaAudio:true, backgroundMediaVideo:true, backgroundMediaSkip:10, landscapeFull:false, quietRepliesGuilds:true, quietRepliesGroups:true, quietRepliesMentioned:false, compressUploads:false, compressUploadsPhotos:true, compressUploadsVideos:true, compressUploadsAudio:true, hideAnything:false, hideAnythingSpots:"", fakeDeafen:false, fakeDeafenMuteMic:true, language:"auto", hiddenFeatures:"",
         hypeSquad:false, customIdle:false, customIdleMinutes:10, pauseInvites:false, fastDeleteChannels:false, fastDeleteChannelsConfirm:true, fastDeleteChannelsMenu:true, mutualGroupDMs:false, platformSpoof:false, platformSpoofDevice:"desktop" };
     // The settings every feature starts from, for Reset to defaults on the Backup page.
     let DEFAULT_SETTINGS = null;
@@ -120,7 +120,7 @@
             accountSwitcher: false, accountSwitcherYouBar: true, accountSwitcherShare: false, accountSwitcherNotify: true, appIcons: false, nitroThemes: false, customThemes: false, customThemesBackground: true, materialYou: false, materialYouColor: "wallpaper", materialYouTint: "balanced",
             iconPacks: false, iconPacksTheme: true,
             messageHighlight: false, messageHighlightThickness: 2, messageHighlightBrightness: 50, messageHighlightPingColor: "default", serverInfo: false, serverInfoFriends: true, serverEdit: false,
-            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, micInput: "auto", rnnoise: false, rnnoiseMix: 100, rnnoiseVad: 0, callSleep: false, callSleepMode: "sleep", callSleepNoIdle: true, callSleepPauseVideo: true, callSleepPauseCamera: false, onlineTime: false, onlineTimeFriendsOnly: true, onlineTimeProfile: true, onlineTimeShowStatus: true, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, language: "auto", hiddenFeatures: "",
+            fixEmbeds: false, fixEmbedsSites: "", fixEmbedsOptions: "", tenorGifs: false, tenorGifsSource: "both", hideBlocked: false, hideBlockedBlocked: true, hideBlockedIgnored: true, hideBlockedReplies: false, hideBlockedCloseDms: false, bulkDelete: false, bulkDeleteConfirm: true, bulkDeleteIncludeCached: true, experiments: false, noHandsfree: false, micInput: "auto", rnnoise: false, rnnoiseMix: 100, rnnoiseVad: 0, callSleep: false, callSleepMode: "sleep", callSleepWifiLock: true, callSleepNoIdle: true, callSleepPauseVideo: true, callSleepPauseCamera: false, onlineTime: false, onlineTimeFriendsOnly: true, onlineTimeProfile: true, onlineTimeShowStatus: true, voiceOptions: false, voiceOptionsVolume: false, voiceOptionsVolumeLevel: 50, voiceOptionsOutput: "default", voiceOptionsJoinSound: true, voiceOptionsLeaveSound: true, voiceOptionsSoundVolume: 100, voiceOptionsExit: false, voiceOptionsExitSound: "", cleanChannels: false, cleanChannelsEmoji: true, cleanChannelsSymbols: true, cleanChannelsFonts: true, cleanChannelsSpaces: false, anonFiles: false, staffTag: false, staffTagOwner: true, staffTagAdmin: true, staffTagManager: true, staffTagMod: true, staffTagCrown: true, removedAlerts: false, removedAlertsFriends: true, removedAlertsServers: true, removedAlertsClosed: true, removedAlertsPush: false, fullImages: false, fullImagesChat: true, fullImagesViewer: true, fullImagesGifs: false, fullImagesAvatars: true, alwaysTrust: false, alwaysTrustLinks: true, alwaysTrustFiles: true, noConfirmPin: false, clickableMentions: false, expandBar: false, expandBarSending: true, expandBarChats: true, silentLeave: false, silentEdit: false, silentEditNotice: true, silentDelete: false, localEdit: false, localEditMark: true, guildLurk: false, guildLurkIds: "", quietReplies: false, viewRaw: false, viewRawMessages: true, viewRawChannels: true, viewRawServers: true, viewRawPeople: true, viewRawRoles: true, viewRawHideContact: true, viewRawWrap: true, timeoutDuration: false, dndBanners: false, voiceDownload: false, cloneExpressions: false, listenAlong: false, listenAlongOffset: 0, backgroundMedia: false, backgroundMediaAudio: true, backgroundMediaVideo: true, backgroundMediaSkip: 10, landscapeFull: false, quietRepliesGuilds: true, quietRepliesGroups: true, quietRepliesMentioned: false, compressUploads: false, compressUploadsPhotos: true, compressUploadsVideos: true, compressUploadsAudio: true, hideAnything: false, hideAnythingSpots: "", fakeDeafen: false, fakeDeafenMuteMic: true, language: "auto", hiddenFeatures: "",
             hypeSquad: false, customIdle: false, customIdleMinutes: 10, pauseInvites: false, fastDeleteChannels: false, fastDeleteChannelsConfirm: true, fastDeleteChannelsMenu: true, mutualGroupDMs: false, platformSpoof: false, platformSpoofDevice: "desktop"
         }));
     }
@@ -715,7 +715,7 @@
         if (features.hideBlocked && featureFor(key) === "hideBlocked") hideBlockedChanged();
         if (features.staffTag && featureFor(key) === "staffTag") later(staffTagChanged, 0);
         if (features.bulkDelete && key === "bulkDelete" && !value) bulkDeleteCancel();
-        if (features.callSleep && key === "callSleep") later(() => powerCall("sync", value ? "on" : "off").then(applyCallPowerStatus).catch(() => {}), 0);
+        if (features.callSleep && (key === "callSleep" || key === "callSleepWifiLock")) later(() => powerCall("sync", settings.callSleep ? (settings.callSleepWifiLock ? "on:1" : "on:0") : "off").then(applyCallPowerStatus).catch(err => callSleepLogErr("sync", err)), 0);
         if (features.callSleep && featureFor(key) === "callSleep") later(() => callSleepSync("setting"), 0);
         if (features.onlineTime && key === "onlineTime" && value) later(onlineTimeSeed, 0);
         if (features.onlineTime && key === "onlineTimeFriendsOnly") later(() => { if (value) onlineTimePrune(); else onlineTimeSeed(); }, 0);
@@ -1909,12 +1909,12 @@
         console:null, consoleHooks:null, fetch:null, fetchHook:null, xhr:null, xhrHooks:null, errors:null, errorHook:null, flux:false, appState:null, dimensions:null,
         // How many lines of each level, every Discord module Venus changes that has loaded (and any that failed), the Discord
         // parts Venus looked for and didn't find, the once-a-second actions counted instead of written, and the JS thread watch.
-        counts:{E:0, W:0, I:0, D:0}, hooked:new Set(), hookFailed:new Map(), missing:new Set(), quiet:{count:0, since:0},
+        counts:{E:0, W:0, I:0, D:0}, hooked:new Set(), hookFailed:new Map(), missing:new Set(), quiet:new Map(),
         health:null, healthTimer:undefined, state:"", stateAt:0, memory:null, summaryTimer:undefined};
     const diag = {last:null, busy:"", sentStrings:""};
     // Sent every second during calls and voice previews: 146 of a reporter's 550 lines, pushing out everything that mattered.
     const DLOG_TOAST_TEXT = new Set(["venus-toast", "venus-clone", "venus-voice-download"]);
-    const DLOG_QUIET_ACTIONS = new Set(["MEDIA_ENGINE_CONNECTION_STATS"]);
+    const DLOG_QUIET_ACTIONS = new Set(["MEDIA_ENGINE_CONNECTION_STATS", "RTC_CONNECTION_LOSS_RATE", "RTC_CONNECTION_PING"]);
     // Small values from Discord's actions that say what happened without saying what anyone wrote: which settings page, which
     // app state, which reason. Every key ending in Id with a Discord id (snowflake) is logged too. Never text, names or queries.
     const DLOG_ACTION_VALUES = new Set(["section", "subsection", "state", "status", "theme", "systemTheme", "reason", "source", "context", "location",
@@ -2014,7 +2014,7 @@
         debugLog.lines.push(line);
         if (debugLog.counts[level] !== undefined) debugLog.counts[level]++;
         if (debugLog.lines.length > DEBUG_LOG_MAX + 200) { const extra = debugLog.lines.length - DEBUG_LOG_MAX; debugLog.lines.splice(0, extra); debugLog.dropped += extra; }
-        debugLogSchedule(level === "E" ? 400 : 5000);
+        debugLogSchedule(level === "E" ? 400 : (debugLog.state && debugLog.state !== "active" ? 60000 : 5000));
     }
     function debugLogSchedule(ms) {
         debugLog.dirty = true;
@@ -2255,9 +2255,10 @@
                 dispatcher.addInterceptor(action => {
                     if (!settings.debugLog || !action || !action.type) return false;
                     if (DLOG_QUIET_ACTIONS.has(action.type)) {
-                        const q = debugLog.quiet, now = Date.now();
-                        if (!q.count) q.since = now;
-                        if (++q.count >= 2 && now - q.since >= 60000) { dlog("D", "flux", action.type + " x" + q.count + " in the last " + dlogDuration(now - q.since) + " (counted, not written each time)"); q.count = 0; }
+                        const now = Date.now();
+                        let q = debugLog.quiet.get(action.type);
+                        if (!q) { q = {count:0, since:now}; debugLog.quiet.set(action.type, q); }
+                        if (++q.count >= 2 && now - q.since >= 60000) { dlog("D", "flux", action.type + " x" + q.count + " in the last " + dlogDuration(now - q.since) + " (counted, not written each time)"); q.count = 0; q.since = now; }
                         return false;
                     }
                     dlog("D", "flux", dlogAction(action));
@@ -3460,8 +3461,12 @@
     // WifiLock and 1-hour wake lock expiry, reports screen-off state through FileModule.saveFileToGallery, and this JS layer
     // suppresses 3-minute alone disconnects and pauses incoming video decoding while the phone sleeps.
     const POWER_PREFIX = "venus-power-v1:";
-    const callSleep = {initialized:false, appState:"active", sleeping:false, recheckTimer:null, pausedUsers:new Set(), seenEvents:new Set(),
+    const callSleep = {initialized:false, appState:"active", sleeping:false, recheckTimer:null, pausedUsers:new Set(), seenEvents:new Set(), lastErr:"",
         status:{screenOff:false, ignoringBattery:false, callActive:false, serviceActive:false, wakeHeld:false, wifiHeld:false, events:[], lastExit:null}, listeners:new Set()};
+    function callSleepLogErr(op, err) {
+        const msg = op + " failed: " + dlogText(err);
+        if (msg !== callSleep.lastErr) { callSleep.lastErr = msg; dlog("W", "callSleep", msg); }
+    }
     function powerCall(action, arg) {
         if (!files || typeof files.saveFileToGallery !== "function") return Promise.reject(new Error("unavailable"));
         return Promise.resolve().then(() => files.saveFileToGallery(POWER_PREFIX + action, arg || "", ""));
@@ -3496,7 +3501,7 @@
         return callSleep.status;
     }
     function callSleepRefreshStatus() {
-        return powerCall("status", "").then(applyCallPowerStatus).catch(() => callSleep.status);
+        return powerCall("status", "").then(applyCallPowerStatus).catch(err => { callSleepLogErr("status", err); return callSleep.status; });
     }
     function callSleepInCall() {
         try {
@@ -3511,6 +3516,14 @@
             callSleep.recheckTimer = null;
         }
     }
+    function callSleepPauseUser(uid, me, audio, media) {
+        if (!uid || uid === me || callSleep.pausedUsers.has(uid)) return;
+        const already = media && typeof media.isLocalVideoDisabled === "function" ? media.isLocalVideoDisabled(uid) : false;
+        if (!already) {
+            callSleep.pausedUsers.add(uid);
+            audio.setDisableLocalVideo(uid, "DISABLED", "default", false, false);
+        }
+    }
     function callSleepPauseVideos() {
         if (!settings.callSleepPauseVideo && !settings.callSleepPauseCamera) return;
         try {
@@ -3523,14 +3536,7 @@
                 const states = channelId != null && vs && typeof vs.getVoiceStatesForChannel === "function" ? vs.getVoiceStatesForChannel(channelId) : null;
                 const me = userStore && typeof userStore.getCurrentUser === "function" ? (userStore.getCurrentUser() || {}).id : null;
                 if (states && typeof states === "object") {
-                    for (const uid of Object.keys(states)) {
-                        if (uid === me || callSleep.pausedUsers.has(uid)) continue;
-                        const already = media && typeof media.isLocalVideoDisabled === "function" ? media.isLocalVideoDisabled(uid) : false;
-                        if (!already) {
-                            callSleep.pausedUsers.add(uid);
-                            audio.setDisableLocalVideo(uid, "DISABLED", "default", false, false);
-                        }
-                    }
+                    for (const uid of Object.keys(states)) callSleepPauseUser(uid, me, audio, media);
                 }
             }
             if (settings.callSleepPauseCamera && typeof audio.setVideoEnabled === "function") {
@@ -3611,6 +3617,14 @@
         try { disp.subscribe("RTC_CONNECTION_STATE", ev => {
             if (ev && ev.state === "DISCONNECTED") { callSleepClearRecheck(); callSleepSetSleeping(false); }
             else later(() => callSleepSync("rtc"), 0);
+        }); } catch (_) {}
+        try { disp.subscribe("RTC_CONNECTION_VIDEO", ev => {
+            if (!ev || !callSleep.sleeping || !enabled("callSleep") || !settings.callSleepPauseVideo || !ev.userId || ev.streamId == null) return;
+            try {
+                const audio = inspectedExport(5343, "default"), media = inspectedExport(2014, "default");
+                const me = userStore && typeof userStore.getCurrentUser === "function" ? (userStore.getCurrentUser() || {}).id : null;
+                if (audio && typeof audio.setDisableLocalVideo === "function") callSleepPauseUser(String(ev.userId), me, audio, media);
+            } catch (_) {}
         }); } catch (_) {}
         try { disp.subscribe("LOGOUT", () => { callSleepClearRecheck(); callSleepSetSleeping(false); }); } catch (_) {}
         try {
@@ -8807,6 +8821,7 @@
             ? st.lastExit.reason + (st.lastExit.when ? " \u00b7 " + st.lastExit.when : "") + (st.lastExit.description ? " \u2014 " + st.lastExit.description : "")
             : tr("No exit recorded yet");
         const lastEvent = Array.isArray(st.events) && st.events.length ? st.events[st.events.length - 1] : tr("No lock events yet");
+        const motoKill = !!(st.lastExit && /smartbackground|foreground kill/i.test(String(st.lastExit.description || "")));
         return settingsBody(ui, [
             !on ? offCard("status", venusIcon(12666, "PhoneIcon"), "callSleep")
                 : VenusStatusCard({key:"status", body, title, IconComponent:venusIcon(12666, "PhoneIcon"), accent:callSleep.sleeping || st.wakeHeld || st.wifiHeld}),
@@ -8814,17 +8829,21 @@
                 ["sleep", "When phone sleeps (screen off)", "Starts after your screen turns off during a call."],
                 ["background", "Whenever Discord is in background", "Also saves power when you switch to another app."]]),
             el(Group, {key:"rules", title:tr("During sleep and calls")},
+                switchRow(Switch, "callSleepWifiLock", "Keep Wi-Fi awake during calls", "Holds a Wi-Fi lock so calls don't drop. Turn off to test lower battery use."),
                 switchRow(Switch, "callSleepNoIdle", "Prevent 3-minute alone disconnect", "Stops Discord from leaving a call after 3 minutes when you're alone."),
                 switchRow(Switch, "callSleepPauseVideo", "Pause video decoding when sleeping", "Stops receiving other people's video while sleeping and restores it when you wake."),
                 switchRow(Switch, "callSleepPauseCamera", "Turn off my camera when sleeping", "Turns your camera off automatically when low power mode starts.")),
             el(Group, {key:"android", title:tr("Android battery setting")},
                 ui.TableRow ? el(ui.TableRow, {key:"battery", label:tr("Battery optimization"), subLabel:batteryLabel,
                     icon:rowIcon(10733, "ShieldIcon"), disabled:!on, onPress:() => {
-                        powerCall("battery-settings", "").then(() => later(callSleepRefreshStatus, 1000)).catch(() => {});
+                        powerCall("battery-settings", "").then(() => later(callSleepRefreshStatus, 1000)).catch(err => callSleepLogErr("battery-settings", err));
                     }}) : null),
             el(Group, {key:"diag", title:tr("Diagnostics")},
                 ui.TableRow ? el(ui.TableRow, {key:"lastExit", label:tr("Last time Discord closed"), subLabel:exitLabel,
                     icon:rowIcon(5145, "CircleInformationIcon"), onPress:callSleepRefreshStatus}) : null,
+                motoKill && ui.TableRow ? el(ui.TableRow, {key:"motoWarn", label:tr("Killed by Motorola BatteryCare"),
+                    subLabel:tr("Set Discord to Always allow in Battery > Manage background apps, or disable com.motorola.batterycare via ADB."),
+                    icon:rowIcon(10733, "ShieldIcon"), onPress:() => powerCall("battery-settings", "").catch(err => callSleepLogErr("battery-settings", err))}) : null,
                 ui.TableRow ? el(ui.TableRow, {key:"events", label:tr("Lock event log"), subLabel:lastEvent,
                     icon:rowIcon(6393, "ClipboardListIcon"), onPress:callSleepRefreshStatus}) : null),
             footnote("callSleepNote", "Fixes Discord's missing Wi-Fi lock and 1-hour wake lock limit only during calls. Locks release immediately when the call ends.")]);
