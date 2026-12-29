@@ -41,6 +41,7 @@ object CallPower {
     private const val PREFS = "venus-patches.json"
     private const val MAX_PREFS = 4 * 1024 * 1024
     private const val KEY_ON = "callSleep"
+    private const val KEY_WIFI = "callSleepWifiLock"
     private const val BRIDGE_PREFIX = "venus-power-v1:"
     private const val WAKE_TAG = "venus:call_keepalive"
     private const val WIFI_TAG = "venus:call_wifi"
@@ -62,6 +63,8 @@ object CallPower {
     private var serviceActive = false
     @Volatile
     private var cachedOn = false
+    @Volatile
+    private var cachedWifi = true
     @Volatile
     private var overrideUntilMs = 0L
     @Volatile
@@ -119,7 +122,7 @@ object CallPower {
             releaseLocksOnly()
             return false
         }
-        return acquireInternal(ctx)
+        return acquireInternal(ctx, cachedWifi)
     }
 
     /** Called at the start of Wakelocks.release(). Always releases Venus locks cleanly. */
@@ -148,13 +151,24 @@ object CallPower {
             if ("status" == action) {
                 promise.resolve(statusJson(ctx).toString())
             } else if ("sync" == action) {
-                val wantOn = "on" == argument
+                val wantOn = "on" == argument || "on:1" == argument || "on:0" == argument
+                val wantWifi = if ("on:0" == argument) false else if ("on:1" == argument || "on" == argument) true else cachedWifi
                 cachedOn = wantOn
+                cachedWifi = wantWifi
                 overrideUntilMs = SystemClock.uptimeMillis() + 1500L
                 val svcCtx = serviceContext?.get() ?: ctx
-                if (wantOn && serviceActive && svcCtx != null && !callActive) {
-                    recordEvent("mid-call-attach")
-                    acquireInternal(svcCtx)
+                if (wantOn && serviceActive && svcCtx != null) {
+                    if (!callActive) {
+                        recordEvent("mid-call-attach")
+                        acquireInternal(svcCtx, wantWifi)
+                    } else {
+                        val toggled: Boolean
+                        synchronized(lock) {
+                            toggled = syncWifiLockLocked(svcCtx, wantWifi)
+                            true
+                        }
+                        if (toggled) recordEvent(if (wantWifi) "wifi-lock-on" else "wifi-lock-off")
+                    }
                 } else if (!wantOn && callActive) {
                     recordEvent("mid-call-detach")
                     releaseLocksOnly()
@@ -273,7 +287,7 @@ object CallPower {
         SimpleDateFormat("HH:mm:ss", Locale.US).format(Date(ms))
     } catch (_: Throwable) { "" }
 
-    private fun acquireInternal(ctx: Context): Boolean {
+    private fun acquireInternal(ctx: Context, wantWifi: Boolean): Boolean {
         var wakeOk = false
         var wifiOk = false
         synchronized(lock) {
@@ -294,27 +308,48 @@ object CallPower {
                     }
                 }
             } catch (_: Throwable) { }
-            try {
-                val wm = ctx.getSystemService(Context.WIFI_SERVICE) as? WifiManager
-                if (wm != null) {
-                    var wifi = wifiLock
-                    if (wifi == null) {
-                        val mode = if (Build.VERSION.SDK_INT >= 29) 4 else 3 // LOW_LATENCY / HIGH_PERF
-                        wifi = wm.createWifiLock(mode, WIFI_TAG)
-                        wifi.setReferenceCounted(false)
-                        wifiLock = wifi
-                    }
-                    if (!wifi.isHeld) wifi.acquire()
-                    wifiOk = try { wifi.isHeld } catch (_: Throwable) { false }
-                }
-            } catch (_: Throwable) { }
+            syncWifiLockLocked(ctx, wantWifi)
+            wifiOk = try { wifiLock?.isHeld ?: false } catch (_: Throwable) { false }
             registerScreenReceiver(ctx)
             mainHandler.removeCallbacks(renewTask)
             mainHandler.postDelayed(renewTask, RENEW_MS)
             true
         }
-        recordEvent("acquire wake=" + wakeOk + " wifi=" + wifiOk)
+        recordEvent("acquire wake=" + wakeOk + " wifi=" + wifiOk + (if (!wantWifi) " (wifi-off)" else ""))
         return true
+    }
+
+    private fun syncWifiLockLocked(ctx: Context, wantWifi: Boolean): Boolean {
+        return try {
+            if (wantWifi) {
+                val wm = ctx.getSystemService(Context.WIFI_SERVICE) as? WifiManager ?: return false
+                var wifi = wifiLock
+                if (wifi == null) {
+                    val mode = if (Build.VERSION.SDK_INT >= 29) 4 else 3 // LOW_LATENCY / HIGH_PERF
+                    wifi = wm.createWifiLock(mode, WIFI_TAG)
+                    wifi.setReferenceCounted(false)
+                    wifiLock = wifi
+                }
+                if (!wifi.isHeld) {
+                    wifi.acquire()
+                    true
+                } else {
+                    false
+                }
+            } else {
+                val wifi = wifiLock
+                val wasHeld = if (wifi != null && wifi.isHeld) {
+                    wifi.release()
+                    true
+                } else {
+                    false
+                }
+                wifiLock = null
+                wasHeld
+            }
+        } catch (_: Throwable) {
+            false
+        }
     }
 
     private fun renewWakeLock(): Boolean {
@@ -335,11 +370,17 @@ object CallPower {
                         wakeOk = try { wl.isHeld } catch (_: Throwable) { false }
                     }
                 } catch (_: Throwable) { }
-                try {
-                    val wifi = wifiLock
-                    if (wifi != null && !wifi.isHeld) wifi.acquire()
-                    wifiOk = try { wifi?.isHeld ?: false } catch (_: Throwable) { false }
-                } catch (_: Throwable) { }
+                val ctx = serviceContext?.get() ?: appContext
+                if (ctx != null) {
+                    syncWifiLockLocked(ctx, cachedWifi)
+                } else if (!cachedWifi) {
+                    try {
+                        val wifi = wifiLock
+                        if (wifi != null && wifi.isHeld) wifi.release()
+                    } catch (_: Throwable) { }
+                    wifiLock = null
+                }
+                wifiOk = try { wifiLock?.isHeld ?: false } catch (_: Throwable) { false }
                 mainHandler.removeCallbacks(renewTask)
                 mainHandler.postDelayed(renewTask, RENEW_MS)
             }
@@ -397,7 +438,7 @@ object CallPower {
         receiverRegistered = false
     }
 
-    /** Reads callSleep from venus-patches.json with mtime + length + 500 ms caching. */
+    /** Reads callSleep and callSleepWifiLock from venus-patches.json with mtime + length + 500 ms caching. */
     private fun refreshEnabled(): Boolean {
         val now = SystemClock.uptimeMillis()
         if (now < overrideUntilMs) return cachedOn
@@ -411,6 +452,7 @@ object CallPower {
                 val file = if (context == null) null else File(context.filesDir, PREFS)
                 if (file == null || !file.isFile || file.length() > MAX_PREFS) {
                     cachedOn = false
+                    cachedWifi = true
                     lastMtime = -1L
                     lastLength = -1L
                     lastCheckMs = now2
@@ -430,15 +472,19 @@ object CallPower {
                     val raw = text as java.lang.String
                     if (raw.indexOf("\"$KEY_ON\":true") < 0) {
                         cachedOn = false
+                        cachedWifi = raw.indexOf("\"$KEY_WIFI\":false") < 0
                         false
                     } else {
-                        val on = JSONObject(text).optBoolean(KEY_ON, false)
+                        val json = JSONObject(text)
+                        val on = json.optBoolean(KEY_ON, false)
                         cachedOn = on
+                        cachedWifi = json.optBoolean(KEY_WIFI, true)
                         on
                     }
                 }
             } catch (_: Throwable) {
                 cachedOn = false
+                cachedWifi = true
                 lastMtime = -1L
                 lastLength = -1L
                 lastCheckMs = SystemClock.uptimeMillis()
